@@ -117,7 +117,7 @@ rm -rf wp-content/themes/main/include/top-news
 ## 7. 既知の課題・TODO・福元への確認事項
 
 1. **【要対応】ローカルにPHP/WP稼働環境が無く、実機検証（受け入れ基準 1〜9, 11, 13）が未実施**。ステージングか本番テーマ反映先で確認をお願いします。特に WP_DEBUG 有効化で Notice 確認。
-2. **【要確認】git 未初期化**。`feature/top-news-bar` ブランチを切れていない（このフォルダは git 管理外）。バージョン管理の方針を確認したい（git init 可否、.gitignore で `wp-config.php`/`uploads` 除外を提案）。
+2. **【完了】git 初期化＆コミット済み**。福元承認のうえ `git init` → main にベースライン取り込み → `feature/top-news-bar` で論理単位コミット（§8）。巨大バイナリ/バックアップ/秘密は `.gitignore` で除外（下記）。リモート未設定。
 3. **【運用】帯用サムネ `top-news-card`（600×600 crop）は新規サイズ**。既存投稿の画像には Regenerate Thumbnails 等で再生成が必要な場合あり（`_dev/ops/top-news.md` 参照）。
 4. **【調整】カードのアスペクト比/可視枚数**は CSS変数 `--tn-card` / `--tn-gap` で調整可能にしてある。WFと差があれば微調整可。
 5. **【仕様確認】Bogo 3.5 の `bogo_get_post_translations()` 戻り値**が想定（locale キー配列・`->ID`）と一致するか実機確認。異なればフォールバック（ja表示）が効くことは保証済み。
@@ -126,11 +126,19 @@ rm -rf wp-content/themes/main/include/top-news
 
 ## 8. ブランチ・バージョン管理
 
-- SPEC §11-1 は `feature/top-news-bar` を要求するが、`~/Desktop/WordPress` は**git リポジトリではない**（`git status` → not a git repository）。
-- CLAUDE.md ガードレール（main/master直コミット禁止・wp-config/uploads を gitignore）に従うため、**git init を独断で実行せず福元に確認**することとした。
-- 確認後の想定コミット分割：
-  - `feat(top-news): loader & image size`
-  - `feat(top-news): data layer & front render (helpers)`
-  - `feat(top-news): admin curation page`
-  - `feat(top-news): front & admin assets`
-  - `chore(top-news): wire functions.php & partials (ja/en/tw)`
+- `~/Desktop/WordPress` は当初 git 未初期化だったため福元に方針確認 →「**git init して分割コミット（フルリポジトリ）**」を選択。
+- ただしフルツリーは約 **8GB**（`ai1wm-backups` 3.5G / theme `video` 491M / `uploads` 133M / `staging` 237M 等）。**コードのみ管理**となるよう、これら巨大バイナリ・バックアップ・秘密情報を `.gitignore` で除外（CLAUDE.md「巨大物・秘密を入れない」方針に合致）。
+- `.gitignore` 主な除外: `wp-config.php` / `wp-content/ai1wm-backups/` / `wp-content/uploads/` / `wp-content/themes/main/video/` / `wp-content/wp-staging/` / `*.wpress` `*.zip` `*.sql` / `.DS_Store` 等。
+- 手順: `git init`（既定ブランチ `main`）→ ベースライン取り込み（16,312ファイル）を main にコミット → `feature/top-news-bar` を作成し以下を論理単位でコミット。
+
+| commit | 内容 |
+|---|---|
+| `1889d20` | (main) chore: import existing japancaviar.jp WordPress site (baseline) |
+| `b8506a0` | feat(top-news): loader & image size registration |
+| `51adcdf` | feat(top-news): data layer (curation+fill, Bogo resolve) & front render |
+| `bace493` | feat(top-news): admin curation page (add/remove/sort, nonce+sanitize) |
+| `59d2735` | feat(top-news): front & admin assets (vanilla JS scroller, admin sortable) |
+| `aae18f8` | chore(top-news): wire functions.php & partials (ja/en/tw) |
+| `64d978e` | docs(top-news): implementation log & ops memo |
+
+- リモートは未設定（push していない）。git identity はローカル設定（user.email=fukumoto@japancaviar.jp）。
