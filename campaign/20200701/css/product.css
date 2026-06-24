@@ -1,0 +1,1087 @@
+@charset "UTF-8";
+
+/* ===========================================================
+
+ラインナップ
+
+=========================================================== */
+
+/*------------------------------------------------------------
+	一覧・詳細ページ共通
+------------------------------------------------------------*/
+
+/*------------------------------------------------------------
+	一覧ページ
+------------------------------------------------------------*/
+.lineup_category {
+	display: -webkit-box;
+	display: -webkit-flex;
+	display: flex;
+	-webkit-flex-wrap: wrap;
+	flex-wrap: wrap;
+	justify-content: center;
+	margin: -20px 0 60px;
+}
+.lineup_category > li {
+	position: relative;
+	display: inline-block;
+	margin: 20px 10px 0;
+	padding: 0 0 5px;
+	text-align: center;
+	font-size: 1.4rem;
+}
+.lineup_category > li::before {
+	content: "";
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	width: 100%;
+	height: 1px;
+	background: #7a88a9;
+	-webkit-transform: scale(0, 1);
+	transform: scale(0, 1);
+	-webkit-transform-origin: right top;
+	transform-origin: right top;
+	transition: transform .3s;
+}
+.lineup_category > li:hover,
+.lineup_category > li.active {
+	color: #7a88a9;
+}
+.lineup_category > li:hover::before,
+.lineup_category > li.active::before {
+	-webkit-transform: scale(1, 1);
+	transform: scale(1, 1);
+	-webkit-transform-origin: left top;
+	transform-origin: left top;
+}
+.lineup_item {
+	display: -webkit-box;
+	display: -webkit-flex;
+	display: flex;
+	-webkit-flex-wrap: wrap;
+	flex-wrap: wrap;
+	/*margin: -30px -10px 60px;*/
+	margin: -30px -10px 0;
+}
+.lineup_item > li {
+	position: relative;
+	width: 50%;
+	margin-top: 10px;
+	padding: 0 10px 30px;
+}
+.lineup_item > li .btn_more {
+	position: absolute;
+	right: 10px;
+	bottom: 0;
+}
+.lineup_fig__img {
+	margin: 0 0 15px;
+	text-align: center;
+}
+.lineup_fig__txt {
+	margin: 0 0 10px;
+	font-family: "リュウミン B-KL", "ヒラギノ明朝 Pro W3" , "Hiragino Mincho Pro" , "HiraMinProN-W3" , "游明朝" , "Yu Mincho" , "游明朝体" , "YuMincho" , "HGS明朝E" , "ＭＳ Ｐ明朝" , "MS PMincho" , serif;
+	font-weight: bold;
+	font-size: 1.3rem;
+	transition: .3s ease-in-out;
+	line-height: 1.2;
+}
+.lineup_features {
+	margin: 0 0 15px;
+	font-size: 1.2rem;
+	line-height: 1.2;
+}
+.lineup_price {
+	font-size: 1.5rem;
+	font-weight: bold;
+	color: #bf0000 !important;
+}
+.lineup_deliveryfee {
+	margin-left: 10px;
+	font-size: 1.1rem;
+    font-weight: bold;
+    color: #ffffff !important;
+    letter-spacing: 0.03em;
+    padding: 5px;
+    background-color: #bf0000;
+    border-radius: 4px;
+}
+.lineup_detail {
+	font-size: 1.1rem;
+}
+.lineup_detail__header {
+	display: none;
+}
+.lineup_detail__data td {
+	padding-bottom: 3px;
+}
+.lineup_detail__data_id,
+.lineup_detail__data_type {
+	display: none;
+}
+.lineup_detail__data_gram {
+	width: 20%;
+}
+
+.is-animated {
+	animation: .6s motion-in;
+}
+
+@-webkit-keyframes motion-in {
+	0% {
+		transform: translateX(-50px);
+	}
+	100% {
+		transform: translateX(0);
+	}
+}
+@keyframes motion-in {
+	0% {
+		transform: translateX(-50px);
+	}
+	100% {
+		transform: translateX(0);
+	}
+}
+@media screen and (max-width: 767px) {
+	.lineup_item > li .btn_more a {
+		font-size: 1.0rem;
+	}
+} /* ----- media END ----- */
+
+@media screen and (min-width: 768px) {
+	.lineup_category {
+		margin: 60px 0;
+	}
+	.lineup_category > li {
+		margin: 0 3.125vw;
+		padding: 0 0 15px;
+	}
+	.lineup_item {
+		margin-top: -60px;
+		margin-right: -3.125vw;
+		margin-left: -3.125vw;
+	}
+	.lineup_item > li {
+		margin-top: 60px;
+		padding-right: 3.125vw;
+		padding-left: 3.125vw;
+		/*200503追記*/
+		width: 33.33333%;
+	}
+	.lineup_item > li .btn_more {
+		right: 3.125vw;
+	}
+	.lineup_fig__img {
+		overflow: hidden;
+	}
+	.lineup_fig__img img {
+		transform: scale(1);
+	}
+	.lineup_fig:hover .lineup_fig__img img {
+		transform: scale(1.1);
+	}
+	.lineup_fig:hover .lineup_fig__txt {
+		color: #7a88a9;
+	}
+	.lineup_features {
+		margin: 0 0 25px;
+	}
+	.lineup_detail th {
+		padding: 0 5px 5px;
+	}
+	.lineup_detail td {
+		padding: 5px 5px 0 5px;
+	}
+	.lineup_detail__header {
+		display: table-row;
+		border-bottom: solid 1px #e4e4e4;
+	}
+	.lineup_detail__header_gram {
+		text-align: center;
+	}
+	.lineup_detail__data_id,
+	.lineup_detail__data_type {
+		display: table-cell;
+	}
+	.lineup_detail__data_id {
+		width: 18%;
+	}
+	.lineup_detail__data_type {
+		width: 37%;
+	}
+	.lineup_detail__data_gram {
+		width: 18%;
+		text-align: center;
+	}
+} /* ----- media END ----- */
+
+@media screen and (min-width: 992px) {
+	.lineup_category > li {
+		padding: 0 0 15px;
+		font-size: 2.0rem;
+	}
+	.lineup_item > li {
+		padding-bottom: 45px;
+	}
+	.lineup_fig__txt {
+		font-size: 1.8rem;
+	}
+	.lineup_features {
+		font-size: 1.5rem;
+	}
+	.lineup_detail {
+	}
+} /* ----- media END ----- */
+
+@media screen and (min-width: 1200px) {
+	.lineup_item > li {
+		width: 33.33333%;
+	}
+} /* ----- media END ----- */
+
+@media screen and (min-width: 1392px) {
+	.lineup_detail th:first-child,
+	.lineup_detail td:first-child {
+		width: 8em;
+		padding-left: 20px;
+	}
+} /* ----- media END ----- */
+
+
+/*------------------------------------------------------------
+	詳細ページ
+------------------------------------------------------------*/
+.single_content .mv {
+	padding-bottom: 45px;
+}
+
+.product__ttl {
+	font-size: 1.8rem;
+	text-align: center;
+}
+
+.product__ttl span {
+	display: inline-block;
+	padding: 0 0 12px;
+	border-bottom: solid 1px #000;
+}
+
+/* コンテンツエリア
+---------------------------------------- */
+.content_area {
+	margin: 0 0 45px;
+}
+.content_area__img {
+	margin: 0 0 45px;
+}
+
+/* スライド
+---------------------------------------- */
+.product_item__thum {
+	margin: 20px -5px 0;
+	padding: 0 30px;
+}
+.product_item__thum .slick-slide {
+	padding-right: 5px;
+	padding-left: 5px;
+	outline: none;
+	opacity: .5;
+}
+.product_item__thum .slick-slide.slick-current {
+	position: relative;
+	opacity: 1;
+}
+.product_item__thum .slick-slide.slick-current::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	right: 5px;
+	bottom: 0;
+	left: 5px;
+	border: solid 1px #7a88a9;
+}
+.product_item__thum .slick-arrow {
+	position: absolute;
+	top: 50%;
+	width: 30px;
+	height: 100%;
+	color: transparent;
+	-webkit-transform: translateY(-50%);
+	transform: translateY(-50%);
+	z-index: 1;
+	cursor: pointer;
+}
+.product_item__thum .slick-arrow::before {
+	content: "";
+	position: absolute;
+	top: 50%;
+	width: 15px;
+	height: 15px;
+	border-color: #000;
+	border-style: solid;
+}
+.product_item__thum .slick-prev {
+	left: 5px;
+}
+.product_item__thum .slick-prev::before {
+	left: 4px;
+	border-width: 0 0 1px 1px;
+	-webkit-transform: translateY(-50%) rotate(45deg);
+	transform: translateY(-50%) rotate(45deg);
+}
+.product_item__thum .slick-next {
+	right: 5px;
+}
+.product_item__thum .slick-next::before {
+	right: 4px;
+	border-width: 0 1px 1px 0;
+	-webkit-transform: translateY(-50%) rotate(-45deg);
+	transform: translateY(-50%) rotate(-45deg);
+}
+
+/* 商品コンテンツ
+---------------------------------------- */
+.product_desc {
+	line-height: 2.0;
+	font-size: 1.3rem;
+}
+.product_details {
+	text-align: center;
+}
+.product_detail {
+	display: inline-block;
+	width: auto;
+	margin-top: -10px;
+	font-size: 1.2rem;
+	text-align: left;
+}
+.product_detail th,
+.product_detail td {
+	padding-top: 5px;
+	padding-bottom: 5px;
+	vertical-align: top;
+}
+.product_detail th {
+	position: relative;
+	width: 110px;
+	padding-right: 30px;
+	text-align: left;
+}
+.product_detail th::before {
+	content: "";
+	position: absolute;
+	top: 15px;
+	right: 0;
+	left: 0;
+	width: 100%;
+	height: 1px;
+	background: #e4e4e4;
+}
+.product_detail th span {
+	position: relative;
+	display: block;
+	background: #fff;
+}
+.product_detail td {
+	padding-left: 30px;
+}
+
+/* 購入エリア
+---------------------------------------- */
+.purchase_tbl {
+	margin: 0 0 45px;
+}
+.purchase_tbl__header,
+.purchase_tbl__data {
+	position: relative;
+	display: -webkit-box;
+	display: -webkit-flex;
+	display: flex;
+	-webkit-flex-wrap: wrap;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: center;
+	width: 100%;
+}
+.purchase_tbl__header {
+	border-bottom: solid 1px #000;
+	font-family: "リュウミン B-KL", "ヒラギノ明朝 Pro W3" , "Hiragino Mincho Pro" , "HiraMinProN-W3" , "游明朝" , "Yu Mincho" , "游明朝体" , "YuMincho" , "HGS明朝E" , "ＭＳ Ｐ明朝" , "MS PMincho" , serif;
+	font-weight: bold;
+}
+.purchase_tbl__header th {
+	width: 25%;
+	padding: 0 5px 10px;
+	text-align: center;
+}
+.purchase_tbl__header .price,
+.purchase_tbl__header .link {
+	display: none;
+}
+.purchase_tbl__data {
+	font-size: 1.2rem;
+	background: url(../images/common/bg_dotted_01.svg) repeat-x 0 100%;
+	background-size: 3px 1px;
+}
+.purchase_tbl__data td {
+	width: 25%;
+	padding: 15px 5px;
+	text-align: center;
+}
+.purchase_tbl__data .case {
+	font-size: 1.1rem;
+}
+.purchase_tbl__data .term {
+}
+.purchase_tbl__data .price {
+	width: 100%;
+	padding-top: 0;
+	font-size: 1.8rem;
+	text-align: center;
+}
+.purchase_tbl__data .price span {
+	font-size: .6em;
+}
+.purchase_tbl__data .link {
+	width: 100%;
+	padding: 0 0 20px;
+}
+.purchase_tbl__link {
+	position: relative;
+	display: inline-block;
+	width: 100%;
+	max-width: 400px;
+	padding: 10px 15px;
+	border: solid 1px #000;
+	font-size: 1.3rem;
+	text-align: center;
+}
+.purchase_tbl__link i {
+	position: absolute;
+	top: 50%;
+	right: 30px;
+	-webkit-transform: translateY(-50%);
+	transform: translateY(-50%);
+}
+.purchase_tbl__link--inquiry i {
+	right: auto;
+	left: 30px;
+}
+.purchase_tbl__link--out {
+	border-color: #c1c1c1;
+	color: #999;
+}
+.purchase_tbl a.purchase_tbl__link:hover {
+	color: #7a88a9;
+	border-color: #7a88a9;
+}
+.purchase_tbl__link--A i,
+.purchase_tbl__link--B i {
+	position: absolute;
+	top: 50%;
+	left: 30px;
+	-webkit-transform: translateY(-50%);
+	transform: translateY(-50%);
+	font-size: 1.1em;
+}
+.twoclm .purchase_tbl__link--C i {
+	position: absolute;
+	top: 50%;
+	left: 30px;
+	-webkit-transform: translateY(-50%);
+	transform: translateY(-50%);
+	font-size: 1.1em;
+}
+/* グレー */
+.purchase_tbl__link--A {
+	position: relative;
+	display: inline-block;
+	width: 100%;
+	max-width: 400px;
+	padding: 10px 15px;
+	border-radius: 3px;
+	background: #d4cfc1;
+	box-shadow: 1px 1px 2px #94928e;
+	color: #292929;
+	font-size: 1.3rem;
+	text-align: center;
+}
+.purchase_tbl__link--A:hover {
+	background: #c1bdb2;
+}
+/* オレンジ */
+.purchase_tbl__link--B {
+	position: relative;
+	display: inline-block;
+	width: 100%;
+	max-width: 400px;
+	padding: 10px 15px;
+	border: solid 1px #dcb34d;
+	border-radius: 3px;
+	background: -webkit-linear-gradient(top, #f6dd9f 0%,#f0c14c 100%);
+	background: linear-gradient(to bottom, #f6dd9f 0%,#f0c14c 100%);
+	color: #292929;
+	font-size: 1.3rem;
+	text-align: center;
+	z-index: 1;
+}
+.purchase_tbl__link--C {
+	position: relative;
+    display: inline-block;
+    width: 100%;
+    max-width: 400px;
+    padding: 10px 15px;
+    border: solid 1px #ca0f03;
+    border-radius: 3px;
+    background: -webkit-linear-gradient(top, #ed3530 0%,#c12c28 100%); 
+    background: linear-gradient(to bottom, #ed3530 0%,#c12c28 100%);
+	color: #fff;
+    font-size: 1.3rem;
+    text-align: center;
+	z-index: 1;
+	margin-top:10px;
+}
+.purchase_tbl__link--B::before,
+.purchase_tbl__link--B::after {
+	content: "";
+	position: absolute;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
+}
+.purchase_tbl__link--C::before,
+.purchase_tbl__link--C::after {
+	content: "";
+	position: absolute;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
+}
+.purchase_tbl__link--B::before {
+	border: solid 1px #f0e8d2;
+}
+.purchase_tbl__link--C::before {
+	border: solid 1px #f0e8d2;
+}
+.purchase_tbl__link--B::after {
+	opacity: 0;
+	background: -webkit-linear-gradient(top, #f6dd9f 0%,#e6af24 100%);
+	background: linear-gradient(to bottom, #f6dd9f 0%,#e6af24 100%);
+	transition: .3s ease-in-out;
+	z-index: -1;
+}
+.purchase_tbl__link--C::after {
+	opacity: 0;
+	background: -webkit-linear-gradient(top, #ed3530 0%,#aa2723 100%);
+	background: linear-gradient(to bottom, #ed3530 0%,#aa2723 100%);
+	transition: .3s ease-in-out;
+	z-index: -1;
+}
+.purchase_tbl__link--B:hover::after {
+	opacity: 1;
+}
+.purchase_tbl__link--C:hover::after {
+	opacity: 1;
+}
+
+/* 電話エリア */
+.purchase_tel {
+	background: #fff;
+    color: #000;
+}
+.purchase_tel li {
+	text-align: center;
+}
+.purchase_tel li:first-child {
+	font-size:1.6rem;
+	margin-bottom: 15px;
+	font-weight: bold;
+}
+.purchase_tel li .ico-tel {
+	position: absolute;
+    font-size: 1.8rem;
+    left: 25px;
+    top: 34%;
+}
+.purchase_tel .btn_01 a {
+	padding: 10px 20px 10px 30px;
+}
+.purchase_tel .btn_01 span {
+	padding:0;
+	display: inline-block;
+}
+.purchase_tel .response__tel-sp {
+	display: initial;
+	padding-left: 10px;
+	padding-right: 5px;
+	    text-align: center;
+	    font-size: 1.2rem;
+}
+.purchase_tel .response__tel-sp.tel_number {
+	font-size: 2.2rem;
+}
+.purchase_tel .response__tel-pc .tel_number .reception_time .maven {
+	font-family: 'Maven Pro', sans-serif;
+	font-weight: 500;
+	letter-spacing: 0.5px;
+}
+.purchase_tel .gothic {
+	font-size: 1.2rem;
+	padding-left: 5px;
+}
+
+/* 他商品
+---------------------------------------- */
+.other_product__ttl {
+	margin: 0 0 45px;
+	font-size: 2.0rem;
+	text-align: center;
+}
+.other_product .btn_area .btn_01:not(:last-child) {
+	margin-bottom: 30px;
+}
+
+@media screen and (min-width: 768px) {
+
+	/* コンテンツエリア
+	---------------------------------------- */
+
+	/* 商品コンテンツ
+	---------------------------------------- */
+	.product_desc {
+		font-size: 1.5rem;
+	}
+
+	.product_detail th {
+		width: 150px;
+		padding-right: 60px;
+	}
+
+	/* スライド
+	---------------------------------------- */
+	.product_items {
+		max-width: 540px;
+		margin-right: auto;
+		margin-left: auto;
+	}
+	.product_item__thum {
+		margin-top: 10px;
+		margin-right: -10px;
+		margin-left: -10px;
+		padding: 0;
+	}
+	.product_item__thum .slick-slide {
+		width: 25% !important;
+		margin-top: 20px;
+		padding-right: 10px;
+		padding-left: 10px;
+	}
+	.product_item__thum .slick-slide.slick-current {
+	}
+	.product_item__thum .slick-slide.slick-current::before {
+		right: 10px;
+		left: 10px;
+	}
+	.product_item__thum .slick-track {
+		width: 100% !important;
+	}
+
+	/* 購入エリア
+	---------------------------------------- */
+	.purchase_tbl .id {
+		width: 13%;
+	}
+	.purchase_tbl .gram {
+		width: 11%;
+	}
+	.purchase_tbl .case {
+		width: 16%;
+	}
+	.purchase_tbl .price {
+		width: 15%;
+	}
+	.purchase_tbl .term {
+		width: 13%;
+	}
+	.purchase_tbl .link {
+		width: auto;
+	}
+	.purchase_tbl__header,
+	.purchase_tbl__data {
+		display: table-row;
+	}
+	.purchase_tbl__header th,
+	.purchase_tbl__data td {
+		display: table-cell;
+	}
+	.purchase_tbl__header {
+	}
+	.purchase_tbl__header th {
+		width: auto;
+		padding: 0 10px 20px 10px;
+		text-align: left;
+	}
+	.purchase_tbl__data td {
+		padding: 15px 10px;
+		text-align: left;
+	}
+	.purchase_tbl__header .price,
+	.purchase_tbl__header .link {
+		display: table-cell;
+	}
+	.purchase_tbl__header .price {
+		text-align: center;
+	}
+	.purchase_tbl__data .case {
+		font-size: 1.2rem;
+	}
+	.purchase_tbl__data .price {
+		padding: 15px 10px;
+		font-size: 1.6rem;
+	}
+	.purchase_tbl__data .price span {
+		display: block;
+	}
+	.purchase_tbl__data .link {
+		padding: 15px;
+	}
+	.purchase_tel {
+		padding: 30px 20px;
+		background: #edeff4;
+    	color: #7a88a9;
+    	border: none;
+	}
+	.purchase_tel li:first-child {
+		font-size: 2rem;
+		padding-top: 15px;
+		border-right: 1px solid #c4c9d5;
+		margin-bottom: 0;
+		font-weight: normal;
+	}
+	.purchase_tel ul {
+		display: -webkit-box;
+	    display: -webkit-flex;
+	    display: flex;
+	    -webkit-flex-wrap: wrap;
+	    flex-wrap: wrap;
+	    margin: 0 -30px;
+	}
+	.purchase_tel li {
+		flex-basis: 50%;
+	    max-width: 50%;
+	    padding: 0 30px;
+	    margin-bottom: 0;
+	    text-align: center;
+	    line-height: 1.35;
+	}
+	.purchase_tel .response__tel-pc .tel_number {
+		font-size: 3.2rem;
+		    letter-spacing: 3px;
+		    position: relative;
+		    max-width: 300px;
+	    	margin: auto;
+	    	text-align: center;
+	    	padding-left: 20px;
+	}
+	.purchase_tel .response__tel-pc .tel_number:before {
+		content: "\e904";
+	    left: 0;
+	    font-family: 'japancaviar';
+	    position: absolute;
+	    font-size: 3.2rem;
+	    top: 20%;
+	    font-weight: normal;
+	}
+	.purchase_tel .response__tel-pc .tel_number .reception_time {
+		font-size: 1.3rem;
+	    letter-spacing: 2px;
+	        font-family: "リュウミン R-KL", "ヒラギノ明朝 Pro W3", "Hiragino Mincho Pro", "HiraMinProN-W3", "游明朝", "Yu Mincho", "游明朝体", "YuMincho", "HGS明朝E", "ＭＳ Ｐ明朝", "MS PMincho", serif;
+	}
+	.purchase_tel .response__tel-pc .tel_number .reception_time .gothic {
+		font-size: 1.2rem;
+		padding-left: 3px;
+	}
+
+	/* 他商品
+	---------------------------------------- */
+	.other_product .btn_area {
+		display: -webkit-box;
+		display: -webkit-flex;
+		display: flex;
+		justify-content: center;
+		justify-content: space-between;
+	}
+	.other_product .btn_area .btn_01 {
+		width: -webkit-calc(50% - 3.125vw);
+		width: calc(50% - 3.125vw);
+	}
+	.other_product .btn_area .btn_01:not(:last-child) {
+		margin-bottom: 0;
+	}
+} /* ----- media END ----- */
+
+@media screen and (min-width: 992px) {
+	.single_content .mv {
+		padding-bottom: 90px;
+	}
+	.product__ttl {
+		font-size: 2.8rem;
+	}
+
+	/* コンテンツエリア
+	---------------------------------------- */
+	.content_area {
+		display: -webkit-box;
+		display: -webkit-flex;
+		display: flex;
+		justify-content: space-between;
+		margin: 0 0 90px;
+	}
+	.content_area__img {
+		width: -webkit-calc(42% - 3.125vw);
+		width: calc(42% - 3.125vw);
+		margin: 0;
+	}
+	.content_area__txt {
+		width: -webkit-calc(58% - 3.125vw);
+		width: calc(58% - 3.125vw);
+	}
+
+	/* 商品コンテンツ
+	---------------------------------------- */
+	.product_desc {
+		font-size: 1.5rem;
+	}
+
+	.product_details {
+		text-align: left;
+	}
+
+	.product_detail {
+		font-size: 1.3rem;
+	}
+
+	/* 購入エリア
+	---------------------------------------- */
+	.purchase_tbl {
+		margin: 0 0 60px;
+	}
+	.purchase_tbl .id {
+		width: 18%;
+	}
+	.purchase_tbl__data {
+		font-size: 1.5rem;
+	}
+	.purchase_tbl__header th {
+		padding-bottom: 25px;
+	}
+	.purchase_tbl__data td {
+		padding-top: 30px;
+		padding-bottom: 30px;
+	}
+	.purchase_tbl__data .case {
+		font-size: 1.5rem;
+	}
+	.purchase_tbl__link {
+		max-width: 300px;
+		font-size: 1.4rem;
+	}
+	/* グレー */
+	.purchase_tbl__link--A {
+		max-width: 300px;
+		font-size: 1.4rem;
+	}
+	.purchase_tbl__link--A i {}
+	/* オレンジ */
+	.purchase_tbl__link--B {
+		max-width: 300px;
+		font-size: 1.4rem;
+	}
+	/* レッド */
+	.purchase_tbl__link--C {
+		max-width: 300px;
+		font-size: 1.4rem;
+	}
+
+	.purchase_catch {
+		font-size: 2.4rem;
+	}
+	.purchase_tel .response__tel-pc .tel_number {
+		padding-left: 0;
+	}
+	.purchase_tel .response__tel-pc .tel_number:before {
+	    left: -20px;
+	}
+
+	/* 他商品
+	---------------------------------------- */
+	.other_product__ttl {
+		margin: 0 0 60px;
+		font-size: 3.0rem;
+	}
+} /* ----- media END ----- */
+
+@media screen and (min-width: 1200px) {
+
+	/* 購入エリア
+	---------------------------------------- */
+	.purchase_tbl .id {
+		padding-left: 6%;
+	}
+	.purchase_tbl .link {
+		padding-right: 6%;
+	}
+	.purchase_tbl .term {
+	    width: 10%;
+	}
+} /* ----- media END ----- */
+
+@media screen and (min-width: 1600px) {
+
+	/* 購入エリア
+	---------------------------------------- */
+	.purchase_tbl .id {
+		padding-left: 8%;
+	}
+	.purchase_tbl .link {
+		padding-right: 8%;
+	}
+} /* ----- media END ----- */
+
+
+
+	/* プロダクトテンプレート用
+	---------------------------------------- */
+
+	.product_post_content p {
+		line-height: 1.6;
+		margin-bottom: 1.5em;
+	}
+
+
+	.content__inner .wraparound_box__img {
+		text-align: center;
+	}
+	.content__inner .box_01 > p:last-child {
+		margin-bottom: 0;
+	}
+	.box_01 p {
+		margin-bottom: 0;
+	}
+
+
+	@media screen and (min-width: 768px){
+	.content__inner .wraparound_box {
+    	overflow: hidden;
+	}
+	.content__inner .wraparound_box__img {
+		float: left;
+		width: 35%;
+		margin-bottom: 15px;
+		padding: 0 25px 0 0;
+	}
+	.content__inner .wraparound_right_box__img {
+		float: right;
+		width: 35%;
+		margin-bottom: 15px;
+		padding: 0 0 0 25px;
+	}
+	.twoclm_layout ul{
+		display: flex;
+		margin-bottom: 1.5em;
+	}
+	.twoclm_layout ul li{
+		width: 50%;
+    	padding-right: 1.125vw;
+    	padding-left: 1.125vw;
+	}
+	.twoclm_layout {
+		margin-right: -1.125vw;
+		margin-left: -1.125vw;
+	}
+	.thrclm_layout ul{
+		display: flex;
+		margin-bottom: 1.5em;
+	}
+	.thrclm_layout ul li{
+		width: 33.33333%;
+    	padding-right: 1.125vw;
+    	padding-left: 1.125vw;
+	}
+	.thrclm_layout {
+		margin-right: -1.125vw;
+		margin-left: -1.125vw;
+	}
+}
+
+@media screen and (max-width: 767px) {
+	.twoclm .purchase_tbl__link--C{
+		margin-top: 0;
+		padding: 10px 10px 10px 25px;
+	}
+	.twoclm .purchase_tbl__link--B{
+		margin-top: 0;
+		padding: 10px 10px 10px 25px;
+	}
+	.twoclm .purchase_tbl__link--C i {
+		left: 15px;
+	}
+	.twoclm{
+		display: flex;
+	}
+	.twoclm p{
+		width: 49%;
+	}
+	.twoclm p:first-child{
+		padding-right:1%;
+	}
+	.twoclm p:last-child{
+		padding-left:1%;
+	}
+	.twoclm .purchase_tbl__link--B i {
+		left: 15px;
+	}
+	.twoclm_layout ul{
+		display: block;
+	}
+	.twoclm_layout ul li{
+		margin-bottom: 1.5em;
+	}
+	.thrclm_layout {
+		display: -webkit-box;
+		display: -webkit-flex;
+		display: flex;
+		-webkit-flex-wrap: wrap;
+		flex-wrap: wrap;
+		margin: -30px -10px 60px;
+	}
+}
+
+
+
+@media screen and (min-width: 1200px) {
+	.twoclm{
+		display: flex!important;
+	}
+	.twoclm .purchase_tbl__link--C{
+		margin-top:15px;
+		padding: 10px 10px 10px 30px;
+	}
+	.twoclm .purchase_tbl__link--B{
+		margin-top:15px;
+		padding: 10px 10px 10px 30px;
+	}
+	.twoclm .purchase_tbl__link--B i {
+		left: 6%;
+	}
+	.twoclm .purchase_tbl__link--C i {
+		left: 6%;
+	}
+	.twoclm p:first-child{
+		padding-right:10px;
+	}
+}
+

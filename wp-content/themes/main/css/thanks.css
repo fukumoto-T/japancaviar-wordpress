@@ -1,0 +1,34 @@
+@charset "UTF-8";
+
+/* ===========================================================
+
+送信完了
+
+=========================================================== */
+.thanks .ttl_large {
+	margin-bottom: 30px;
+}
+.thanks .attention_writing {
+	position:relative;
+	padding-left: 20px;
+}
+.thanks .attention_writing:before {
+	content: "※";
+	position: absolute;
+	left: 0;
+}
+
+@media screen and (min-width: 768px) {
+	.thanks .ttl_large {
+		margin-bottom: 45px;
+	}
+} /* ----- media END ----- */
+
+@media screen and (min-width: 992px) {
+} /* ----- media END ----- */
+
+@media screen and (min-width: 1200px) {
+} /* ----- media END ----- */
+
+@media screen and (min-width: 1392px) {
+} /* ----- media END ----- */

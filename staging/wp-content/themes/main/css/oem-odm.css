@@ -1,0 +1,279 @@
+@charset "UTF-8";
+
+/* ===========================================================
+
+OEM/ODM生産について
+
+=========================================================== */
+.oem-odm .mv__inner {
+	max-width: none;
+}
+
+.ico-tel:before {
+  content: "\e904";
+}
+
+
+.oem-odm .oem-odm__overview {
+	text-align: center;
+}
+
+.oem-odm .ttl_primary span {
+	letter-spacing: 2.2px;
+}
+
+.oem-odm .oem-odm__overview .ttl_middle {
+	letter-spacing: 2.5px;
+}
+.oem-odm .oem-odm__overview .txt_box {
+	letter-spacing: 1.8px;
+}
+/*------------------------------------------------------------
+	加工施設＆開発の流れ
+------------------------------------------------------------*/
+.oem-odm .oem-odm__processing .txt_box {
+	margin-bottom: 20px;
+}
+.oem-odm .oem-odm__processing_img li {
+	width: 50%;
+}
+.oem-odm .oem-odm__flow_list li {
+	counter-increment: flow_number;
+	margin-bottom: 30px;
+}
+.oem-odm .oem-odm__flow_list li:last-child {
+	margin-bottom: 0;
+}
+.oem-odm .oem-odm__flow_list li p {
+	font-size: 1.6rem;
+}
+.oem-odm .oem-odm__flow_list li .flow_list_ttl {
+	position: relative;
+	padding-left: 30px;
+	font-family: "リュウミン B-KL", "ヒラギノ明朝 Pro W3" , "Hiragino Mincho Pro" , "HiraMinProN-W3" , "游明朝" , "Yu Mincho" , "游明朝体" , "YuMincho" , "HGS明朝E" , "ＭＳ Ｐ明朝" , "MS PMincho" , serif;
+    font-weight: bold;
+    margin-bottom: 15px;
+    font-size: 1.6rem;
+}
+.oem-odm .oem-odm__flow_list li .flow_list_ttl:before {
+	content: counter(flow_number) ".";
+    position: absolute;
+    left: 0;
+}
+
+.oem-odm .oem-odm__processing_img {
+	display: -webkit-box;
+	display: -webkit-flex;
+	display: flex;
+	-webkit-flex-wrap: wrap;
+	flex-wrap: wrap;
+	margin: 0 -10px;
+}
+.oem-odm .oem-odm__processing_img li {
+	flex-basis: 50%;
+    max-width: 50%;
+    padding: 10px;
+}
+
+
+@media screen and (min-width: 768px) {
+	.oem-odm .oem-odm__processing {
+		padding-bottom: 50px;
+	}
+	.oem-odm .two_column {
+		width: 100%;
+		display: table;
+		margin-bottom:20px;
+	}
+	.oem-odm .content.oem-odm__flow .two_column {
+		margin-bottom:0;
+	}
+	.oem-odm .oem-odm__flow_list li .flow_list_ttl { 
+		font-size: 2rem;
+		margin-bottom: 20px;
+	}
+	.oem-odm .oem-odm__flow_list li {
+		margin-bottom: 50px;
+	}
+	.oem-odm .two_column__ttl_area,
+	.oem-odm .two_column__content_area {
+		display: table-cell;
+    	vertical-align: top;
+	}
+	.oem-odm .two_column__ttl_area {
+		width: 25%;
+		padding-right: 3em;
+	}
+	.oem-odm .two_column__ttl_area .ttl_primary {
+		text-align: left;
+	}
+	.oem-odm .oem-odm__processing_img {
+		margin: 0 -30px;
+	}
+	.oem-odm .oem-odm__processing_img li {
+		padding:30px;
+	}
+} /* ----- media END ----- */
+
+@media screen and (min-width: 1200px) {
+	.oem-odm .two_column__ttl_area {
+		width: 31.5%;
+	}
+} /* ----- media END ----- */
+
+
+
+/*------------------------------------------------------------
+	OEM/ODM生産に関するお問い合わせ
+------------------------------------------------------------*/
+.oem-odm .response_content {
+	padding: 40px 30px;
+	border:1px solid #e4e4e4;
+}
+
+.oem-odm .response_content h3 {
+	text-align: center;
+	margin-bottom:25px;
+	font-family: "リュウミン B-KL", "ヒラギノ明朝 Pro W3" , "Hiragino Mincho Pro" , "HiraMinProN-W3" , "游明朝" , "Yu Mincho" , "游明朝体" , "YuMincho" , "HGS明朝E" , "ＭＳ Ｐ明朝" , "MS PMincho" , serif;
+    font-weight: bold;
+    letter-spacing: 
+}
+.oem-odm .response_content .response_content__box {
+	display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-wrap: wrap;
+    flex-wrap: wrap;
+    margin: 0 -30px;
+}
+.oem-odm .response_content .response_content__box li {
+	flex-basis: 100%;
+	max-width: 100%;
+	padding: 0 30px;
+	margin-bottom: 30px;
+	text-align: center;
+}
+.oem-odm .response_content .response_content__box li:last-child {
+	margin-bottom: 0;
+}
+.oem-odm .response_content .response_content__box li .ico-tel {
+	position: absolute;
+    font-size: 1.8rem;
+    left: 15px;
+    top: 36%;
+}
+.oem-odm .response_content .response_content__box .response__tel-sp a {
+	padding: 10px 20px 10px 30px;
+}
+
+.oem-odm .response_content .response_content__box .response__tel-sp span {
+    padding: 0;
+    display: inline-block;
+}
+.oem-odm .response_content .response_content__box .response__tel-sp .tel_number {
+	font-size: 2.2rem;
+}
+.oem-odm .response_content .response_content__box .contact_mail .btn_01 span {
+	padding-right: 35px;
+    padding-left: 30px;
+}
+
+.oem-odm .response_content .response_content__box .ico-mail::before {
+	position: absolute;
+    font-size: 1.6rem;
+    left: 16px;
+    top: 34%;
+}
+.oem-odm .response__tel-sp .en,
+.oem-odm .response__tel-sp .gothic {
+	font-size: 1.2rem;
+}
+
+
+@media screen and (min-width: 768px) {
+	.oem-odm .response_content {
+		padding: 55px 30px;
+	}
+	.oem-odm .response_content h3 {
+		margin-bottom: 50px;
+		font-size: 2.4rem;
+		letter-spacing: 1.8px;
+	}
+	.oem-odm .response__tel-pc {
+		background: #edeff4;
+		padding: 5px 30px 8px;
+		text-align: center;
+		color: #7a88a9;
+	}
+	.oem-odm .response_content .response_content__box li {
+		flex-basis: 50%;
+	    max-width: 50%;
+	    padding: 0 30px;
+	    margin-bottom: 0;
+	}
+	.oem-odm .response_content .response_content__box li .ico-tel {
+	    font-size: 2.2rem;
+	    left: 25px;
+	    top: 34%;
+	}
+	.oem-odm .response__tel-pc .tel_number {
+	    font-size: 2.6rem;
+	    letter-spacing: 3px;
+	    position: relative;
+    	margin: auto;
+	}
+	.oem-odm .response__tel-pc .tel_number:before {
+		content: "\e904";
+	    left: 0;
+	    font-family: 'japancaviar';
+	    position: absolute;
+	    font-size: 2rem;
+	    top: 20%;
+	}
+	.oem-odm .response__tel-pc .reception_time {
+	    font-size: 1.2rem;
+	    letter-spacing: 2px;
+	    line-height: 0;
+	}
+	.oem-odm .response__tel-pc .reception_time .en {
+		letter-spacing: 0.8px;
+		margin-right: 5px;
+		display: inline-block;
+	}
+	.oem-odm .response__tel-pc .reception_time .gothic {
+		letter-spacing: 1;
+	}
+	.oem-odm .response_content .response_content__box .ico-mail::before {
+		position: absolute;
+	    font-size: 1.8rem;
+	    left: 30px;
+	    top: 34%;
+	}
+	.oem-odm .response_content .response_content__box .contact_mail .btn_01 span {
+		padding-right: 40px;
+	    padding-left: 50px;
+	}
+}
+@media screen and (min-width: 992px) {
+	.oem-odm .response__tel-pc {
+		padding: 11px 30px 12px;
+	}
+}
+
+
+
+@media screen and (min-width: 1200px) {
+	.oem-odm .response_content {
+		padding: 55px 120px;
+		margin-bottom: 110px;
+	}
+	.oem-odm .response_content .response_content__box {
+		margin:0 -60px;
+	}
+	.oem-odm .response_content .response_content__box li {
+		padding: 0 60px;
+	}
+} /* ----- media END ----- */
+
+
+

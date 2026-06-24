@@ -1,0 +1,32 @@
+# =========================================================
+# japancaviar.jp WordPress リポジトリ .gitignore
+# 方針: サイトのコードを管理。巨大バイナリ/バックアップ/秘密は除外。
+# =========================================================
+
+# --- 秘密情報（コミット禁止） ---
+wp-config.php
+
+# --- 巨大バックアップ・移行アーカイブ（数GB） ---
+wp-content/ai1wm-backups/
+wp-content/wp-staging/
+*.wpress
+*.zip
+*.tar
+*.tar.gz
+*.sql
+
+# --- メディア実体（アップロード・動画など） ---
+wp-content/uploads/
+wp-content/themes/main/video/
+
+# --- キャッシュ・ログ ---
+wp-content/cache/
+wp-content/debug.log
+*.log
+
+# --- OS / エディタ ---
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/

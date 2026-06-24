@@ -1,0 +1,87 @@
+@charset "UTF-8";
+
+/* ===========================================================
+
+特定商取引法に基づく表記
+
+=========================================================== */
+
+.law .mv__inner {
+	max-width: none;
+}
+
+.law .mb_20 {
+	margin-bottom: 10px;
+}
+
+.law .law_kome {
+	font-size: 1.4rem;
+	color: #999;
+}
+
+.law .txt_box {
+	line-height: 1.5;
+}
+
+.law__content {
+	letter-spacing: 2px;
+}
+
+@media screen and (min-width: 768px) {
+	.law .mb_20 {
+		margin-bottom: 20px;
+	}
+} /* ----- media END ----- */
+
+
+/*------------------------------------------------------------
+	テーブル
+------------------------------------------------------------*/
+.law .law__maplink {
+	color: #7a88a9;
+	font-size: 1.2rem;
+	margin-left: 80px;
+	display: block;
+    text-align: right;
+    margin-top:5px;
+}
+
+
+
+@media screen and (min-width: 768px) {
+	.law .law__maplink {
+		display: inline-block;
+    	text-align: right;
+    	margin-top:0;
+	}
+	.law .tbl_01 th,
+	.law .tbl_01 td {
+		padding: 25px;
+	}
+	.law .tbl_01 th {
+		padding-left: 45px;
+		width: 21%;
+	}
+	.law .tbl_01 td {
+		padding-left: 30px;
+	}
+} /* ----- media END ----- */
+
+
+/* 小見出し
+---------------------------------------- */
+
+/* 小分け */
+
+
+@media screen and (min-width: 768px) {
+} /* ----- media END ----- */
+
+@media screen and (min-width: 992px) {
+} /* ----- media END ----- */
+
+@media screen and (min-width: 1200px) {
+} /* ----- media END ----- */
+
+@media screen and (min-width: 1392px) {
+} /* ----- media END ----- */

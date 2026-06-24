@@ -1,0 +1,451 @@
+@charset "UTF-8";
+/*
+FOX CSS 3.0.0
+by Ronan Levesque - CC BY 3.0 license
+Includes Normalize by Nicolas Gallagher
+More info => http://necolas.github.io/normalize.css/
+*/
+
+/*
+
+default
+15px
+
+min-width: 768px
+30px
+
+min-width: 992px
+60px
+
+*/
+
+/*-------------------------*/
+/* +GRID                   */
+/*-------------------------*/
+.fx-row {
+  margin-top: -20px;
+  margin-left: -10px;
+  margin-right: -10px;
+  display: -webkit-box; /* less Android 4.3, Safari 3.1-6.0 */
+  display: -webkit-flex; /* Safari 6.1-8.0 */
+  display: flex;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+}
+.fx-row + .fx-row {
+  margin-top: 0;
+}
+.fx-row-start-xs {
+  justify-content: flex-start;
+}
+.fx-row-center-xs {
+  justify-content: center;
+}
+.fx-row-end-xs {
+  justify-content: flex-end;
+}
+.fx-row-between-xs {
+  justify-content: space-between;
+}
+.fx-row-around-xs {
+  justify-content: space-around;
+}
+
+@media screen and (min-width: 768px) {
+  .fx-row {
+    margin-top: -6.25vw;
+    margin-left: -3.125vw;
+    margin-right: -3.125vw;
+  }
+  .fx-row-start-s {
+    justify-content: flex-start;
+  }
+  .fx-row-center-s {
+    justify-content: center;
+  }
+  .fx-row-end-s {
+    justify-content: flex-end;
+  }
+  .fx-row-between-s {
+    justify-content: space-between;
+  }
+  .fx-row-around-s {
+    justify-content: space-around;
+  }
+} /* ----- media END ----- */
+
+@media screen and (min-width: 992px) {
+  /*.fx-row {
+    margin-top: -6.25vw;
+    margin-left: -3.125vw;
+    margin-right: -3.125vw;
+  }*/
+  .fx-row-start-m {
+    justify-content: flex-start;
+  }
+  .fx-row-center-m {
+    justify-content: center;
+  }
+  .fx-row-end-m {
+    justify-content: flex-end;
+  }
+  .fx-row-between-m {
+    justify-content: space-between;
+  }
+  .fx-row-around-m {
+    justify-content: space-around;
+  }
+} /* ----- media END ----- */
+
+@media screen and (min-width: 1200px) {
+  .fx-row-start-l {
+    justify-content: flex-start;
+  }
+  .fx-row-center-l {
+    justify-content: center;
+  }
+  .fx-row-end-l {
+    justify-content: flex-end;
+  }
+  .fx-row-between-l {
+    justify-content: space-between;
+  }
+  .fx-row-around-l {
+    justify-content: space-around;
+  }
+} /* ----- media END ----- */
+
+.fx-row-reverse-xs {
+  flex-direction: row-reverse;
+}
+
+@media screen and (min-width: 768px) {
+  .fx-row-reverse-s {
+    flex-direction: row-reverse;
+  }
+} /* ----- media END ----- */
+
+@media screen and (min-width: 992px) {
+  .fx-row-reverse-m {
+    flex-direction: row-reverse;
+  }
+} /* ----- media END ----- */
+
+@media screen and (min-width: 1200px) {
+  .fx-row-reverse-l {
+    flex-direction: row-reverse;
+  }
+} /* ----- media END ----- */
+
+[class*="fx-col"] {
+  margin-top: 20px;
+  padding-left: 10px;
+  padding-right: 10px;
+  flex-grow: 1;
+}
+.fx-col-10-xs {
+  flex-basis: 10%;
+  max-width: 10%;
+}
+.fx-col-20-xs {
+  flex-basis: 20%;
+  max-width: 20%;
+}
+.fx-col-25-xs {
+  flex-basis: 25%;
+  max-width: 25%;
+}
+.fx-col-30-xs {
+  flex-basis: 30%;
+  max-width: 30%;
+}
+.fx-col-33-xs {
+  flex-basis: 33.3333%;
+  max-width: 33.3333%;
+}
+.fx-col-40-xs {
+  flex-basis: 40%;
+  max-width: 40%;
+}
+.fx-col-48-xs {
+  flex-basis: 48%;
+  max-width: 48%;
+}
+.fx-col-50-xs {
+  flex-basis: 50%;
+  max-width: 50%;
+}
+.fx-col-60-xs {
+  flex-basis: 60%;
+  max-width: 60%;
+}
+.fx-col-66-xs {
+  flex-basis: 66.6666%;
+  max-width: 66.6666%;
+}
+.fx-col-70-xs {
+  flex-basis: 70%;
+  max-width: 70%;
+}
+.fx-col-75-xs {
+  flex-basis: 75%;
+  max-width: 75%;
+}
+.fx-col-80-xs {
+  flex-basis: 80%;
+  max-width: 80%;
+}
+.fx-col-90-xs {
+  flex-basis: 90%;
+  max-width: 90%;
+}
+.fx-col-100-xs {
+  flex-basis: 100%;
+  max-width: 100%;
+}
+
+@media screen and (min-width: 768px) {
+  [class*="fx-col"] {
+    margin-top: 6.25vw;
+    padding-left: 3.125vw;
+    padding-right: 3.125vw;
+  }
+  .fx-col-10-s {
+    flex-basis: 10%;
+    max-width: 10%;
+  }
+  .fx-col-20-s {
+    flex-basis: 20%;
+    max-width: 20%;
+  }
+  .fx-col-25-s {
+    flex-basis: 25%;
+    max-width: 25%;
+  }
+  .fx-col-30-s {
+    flex-basis: 30%;
+    max-width: 30%;
+  }
+  .fx-col-33-s {
+    flex-basis: 33.3333%;
+    max-width: 33.3333%;
+  }
+  .fx-col-40-s {
+    flex-basis: 40%;
+    max-width: 40%;
+  }
+  .fx-col-48-s {
+    flex-basis: 48%;
+    max-width: 48%;
+  }
+  .fx-col-50-s {
+    flex-basis: 50%;
+    max-width: 50%;
+  }
+  .fx-col-60-s {
+    flex-basis: 60%;
+    max-width: 60%;
+  }
+  .fx-col-66-s {
+    flex-basis: 66.6666%;
+    max-width: 66.6666%;
+  }
+  .fx-col-70-s {
+    flex-basis: 70%;
+    max-width: 70%;
+  }
+  .fx-col-75-s {
+    flex-basis: 75%;
+    max-width: 75%;
+  }
+  .fx-col-80-s {
+    flex-basis: 80%;
+    max-width: 80%;
+  }
+  .fx-col-90-s {
+    flex-basis: 90%;
+    max-width: 90%;
+  }
+  .fx-col-100-s {
+    flex-basis: 100%;
+    max-width: 100%;
+  }
+} /* ----- media END ----- */
+
+@media screen and (min-width: 992px) {
+  /*[class*="fx-col"] {
+    margin-top: 6.25vw;
+    padding-left: 3.125vw;
+    padding-right: 3.125vw;
+  }*/
+  .fx-col-10-m {
+    flex-basis: 10%;
+    max-width: 10%;
+  }
+  .fx-col-20-m {
+    flex-basis: 20%;
+    max-width: 20%;
+  }
+  .fx-col-25-m {
+    flex-basis: 25%;
+    max-width: 25%;
+  }
+  .fx-col-30-m {
+    flex-basis: 30%;
+    max-width: 30%;
+  }
+  .fx-col-33-m {
+    flex-basis: 33.3333%;
+    max-width: 33.3333%;
+  }
+  .fx-col-40-m {
+    flex-basis: 40%;
+    max-width: 40%;
+  }
+  .fx-col-48-m {
+    flex-basis: 48%;
+    max-width: 48%;
+  }
+  .fx-col-50-m {
+    flex-basis: 50%;
+    max-width: 50%;
+  }
+  .fx-col-60-m {
+    flex-basis: 60%;
+    max-width: 60%;
+  }
+  .fx-col-66-m {
+    flex-basis: 66.6666%;
+    max-width: 66.6666%;
+  }
+  .fx-col-70-m {
+    flex-basis: 70%;
+    max-width: 70%;
+  }
+  .fx-col-75-m {
+    flex-basis: 75%;
+    max-width: 75%;
+  }
+  .fx-col-80-m {
+    flex-basis: 80%;
+    max-width: 80%;
+  }
+  .fx-col-90-m {
+    flex-basis: 90%;
+    max-width: 90%;
+  }
+  .fx-col-100-m {
+    flex-basis: 100%;
+    max-width: 100%;
+  }
+} /* ----- media END ----- */
+
+@media screen and (min-width: 1200px) {
+  .fx-col-10-l {
+    flex-basis: 10%;
+    max-width: 10%;
+  }
+  .fx-col-20-l {
+    flex-basis: 20%;
+    max-width: 20%;
+  }
+  .fx-col-25-l {
+    flex-basis: 25%;
+    max-width: 25%;
+  }
+  .fx-col-30-l {
+    flex-basis: 30%;
+    max-width: 30%;
+  }
+  .fx-col-33-l {
+    flex-basis: 33.3333%;
+    max-width: 33.3333%;
+  }
+  .fx-col-40-l {
+    flex-basis: 40%;
+    max-width: 40%;
+  }
+  .fx-col-48-l {
+    flex-basis: 48%;
+    max-width: 48%;
+  }
+  .fx-col-50-l {
+    flex-basis: 50%;
+    max-width: 50%;
+  }
+  .fx-col-60-l {
+    flex-basis: 60%;
+    max-width: 60%;
+  }
+  .fx-col-66-l {
+    flex-basis: 66.6666%;
+    max-width: 66.6666%;
+  }
+  .fx-col-70-l {
+    flex-basis: 70%;
+    max-width: 70%;
+  }
+  .fx-col-75-l {
+    flex-basis: 75%;
+    max-width: 75%;
+  }
+  .fx-col-80-l {
+    flex-basis: 80%;
+    max-width: 80%;
+  }
+  .fx-col-90-l {
+    flex-basis: 90%;
+    max-width: 90%;
+  }
+  .fx-col-100-l {
+    flex-basis: 100%;
+    max-width: 100%;
+  }
+} /* ----- media END ----- */
+
+
+.fx-col-top-xs {
+  align-self: flex-start;
+}
+.fx-col-center-xs {
+  align-self: center;
+}
+.fx-col-bottom-xs {
+  align-self: flex-end;
+}
+
+@media screen and (min-width: 768px) {
+  .fx-col-top-s {
+    align-self: flex-start;
+  }
+  .fx-col-center-s {
+    align-self: center;
+  }
+  .fx-col-bottom-s {
+    align-self: flex-end;
+  }
+} /* ----- media END ----- */
+
+@media screen and (min-width: 992px) {
+  .fx-col-top-m {
+    align-self: flex-start;
+  }
+  .fx-col-center-m {
+    align-self: center;
+  }
+  .fx-col-bottom-m {
+    align-self: flex-end;
+  }
+} /* ----- media END ----- */
+
+@media screen and (min-width: 1200px) {
+  .fx-col-top-l {
+    align-self: flex-start;
+  }
+  .fx-col-center-l {
+    align-self: center;
+  }
+  .fx-col-bottom-l {
+    align-self: flex-end;
+  }
+} /* ----- media END ----- */

@@ -1,0 +1,875 @@
+# Translation of Plugins - Bogo - Stable (latest release) in Chinese (Taiwan)
+# This file is distributed under the same license as the Plugins - Bogo - Stable (latest release) package.
+msgid ""
+msgstr ""
+"PO-Revision-Date: 2021-02-25 23:01:41+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: GlotPress/3.0.0-alpha.2\n"
+"Language: zh_TW\n"
+"Project-Id-Version: Plugins - Bogo - Stable (latest release)\n"
+
+#: includes/functions.php:38
+msgid "Lower Sorbian"
+msgstr "下索布文"
+
+#: includes/rest-api.php:78 includes/rest-api.php:181
+msgid "The requested post type is not localizable."
+msgstr "要求的內容類型無法進行翻譯。"
+
+#: includes/functions.php:57
+msgid "Spanish (Puerto Rico)"
+msgstr "西班牙文 (波多黎各)"
+
+#: admin/admin.php:358
+msgid "You are not allowed to edit terms in this locale."
+msgstr "目前的登入身分沒有編輯這個地區語言字詞的權限。"
+
+#: includes/functions.php:130
+msgid "Sindhi"
+msgstr "信德文"
+
+#: includes/functions.php:128
+msgid "Saraiki"
+msgstr "沙雷基文"
+
+#: includes/functions.php:119
+msgid "Portuguese (Angola)"
+msgstr "葡萄牙文 (安哥拉)"
+
+#: includes/functions.php:78
+msgid "Upper Sorbian"
+msgstr "上索布文"
+
+#: includes/functions.php:58
+msgid "Spanish (Uruguay)"
+msgstr "西班牙文 (烏拉圭)"
+
+#: includes/functions.php:35
+msgid "German (Austria)"
+msgstr "德文 (奧地利)"
+
+#: includes/functions.php:68
+msgid "Friulian"
+msgstr "佛裡烏裡文"
+
+#. translators: %s: language name
+#: admin/includes/language-packs.php:354
+msgid "Meet the Translation Team for %s"
+msgstr "認識「%s」的語言團隊"
+
+#: admin/includes/language-packs.php:351
+msgid "Meet the Translation Team"
+msgstr "認識語言團隊"
+
+#. translators: %s: language name
+#: admin/includes/language-packs.php:311
+msgid "Translate terms into %s"
+msgstr "翻譯字詞為「%s」"
+
+#: admin/includes/language-packs.php:308
+msgid "Translate Terms"
+msgstr "翻譯字詞"
+
+#. translators: %s: number of pages
+#: admin/includes/language-packs.php:203
+msgid "%s Page"
+msgid_plural "%s Pages"
+msgstr[0] "%s 個頁面"
+
+#. translators: %s: number of posts
+#: admin/includes/language-packs.php:195
+msgid "%s Post"
+msgid_plural "%s Posts"
+msgstr[0] "%s 篇文章"
+
+#. translators: %s: number of language packs
+#: admin/includes/language-packs.php:137
+msgctxt "language status"
+msgid "Inactive <span class=\"count\">(%s)</span>"
+msgid_plural "Inactive <span class=\"count\">(%s)</span>"
+msgstr[0] "未啟用 <span class=\"count\">(%s)</span>"
+
+#. translators: %s: number of language packs
+#: admin/includes/language-packs.php:120
+msgctxt "language status"
+msgid "Active <span class=\"count\">(%s)</span>"
+msgid_plural "Active <span class=\"count\">(%s)</span>"
+msgstr[0] "已啟用 <span class=\"count\">(%s)</span>"
+
+#. translators: %s: number of language packs
+#: admin/includes/language-packs.php:103
+msgctxt "language status"
+msgid "All <span class=\"count\">(%s)</span>"
+msgid_plural "All <span class=\"count\">(%s)</span>"
+msgstr[0] "全部 <span class=\"count\">(%s)</span>"
+
+#: admin/includes/language-packs.php:15
+msgid "Status"
+msgstr "狀態"
+
+#: admin/admin.php:448
+msgid "Search Translation"
+msgstr "搜尋譯文"
+
+#: admin/admin.php:333
+msgid "Search Language"
+msgstr "搜尋語言"
+
+#. translators: %s: search query
+#: admin/admin.php:318 admin/admin.php:432
+msgid "Search results for &#8220;%s&#8221;"
+msgstr "「%s」的搜尋結果"
+
+#: includes/functions.php:118
+msgid "Portuguese (Portugal) (Ao90)"
+msgstr "葡萄牙文 (葡萄牙) (Ao90)"
+
+#: includes/functions.php:53
+msgid "Spanish (Costa Rica)"
+msgstr "西班牙文 (哥斯大黎加)"
+
+#. translators: accessibility text
+#: admin/admin.php:50 admin/includes/language-packs.php:365
+#: admin/includes/post.php:261
+msgid "(opens in a new window)"
+msgstr "(在新視窗中開啟)"
+
+#: includes/functions.php:139
+msgid "Tahitian"
+msgstr "大溪地文"
+
+#: includes/functions.php:125
+msgid "Sakha"
+msgstr "薩哈文"
+
+#: includes/functions.php:121
+msgid "Rohingya"
+msgstr "羅興亞文"
+
+#: includes/functions.php:108
+msgid "Dutch (Belgium)"
+msgstr "荷蘭文 (比利時)"
+
+#: includes/functions.php:88
+msgid "Kabyle"
+msgstr "卡拜爾文"
+
+#: includes/functions.php:40
+msgid "Dzongkha"
+msgstr "宗卡文"
+
+#: admin/admin.php:477
+msgid "Setting site language failed."
+msgstr "網站介面語言設定失敗。"
+
+#: admin/admin.php:475
+msgid "Site language set successfully."
+msgstr "網站介面語言已成功設定。"
+
+#: admin/includes/terms-translation.php:14
+msgid "Context"
+msgstr "內容歸屬"
+
+#: admin/includes/terms-translation.php:13
+msgid "Translation"
+msgstr "譯文內容"
+
+#: admin/includes/terms-translation.php:12
+msgid "Original"
+msgstr "原文內容"
+
+#. translators: %s: language name
+#: admin/includes/language-packs.php:295
+msgid "Deactivate %s language pack"
+msgstr "停用「%s」語言套件"
+
+#. translators: %s: language name
+#: admin/includes/language-packs.php:303
+msgid "Set %s as Site Language"
+msgstr "設定「%s」為網站介面語言"
+
+#: admin/includes/language-packs.php:300
+msgid "Set as Site Language"
+msgstr "設定為網站介面語言"
+
+#. translators: %s: language name
+#: admin/includes/language-packs.php:287
+msgid "Activate %s language pack"
+msgstr "啟用「%s」語言套件"
+
+#: admin/includes/language-packs.php:167
+msgid "Site Language"
+msgstr "網站介面語言"
+
+#: admin/admin.php:183 admin/admin.php:215 admin/admin.php:247
+msgid "You are not allowed to manage translations."
+msgstr "目前的登入身分沒有管理譯文的權限。"
+
+#: admin/admin.php:127 admin/admin.php:128 admin/admin.php:309
+msgid "Language Packs"
+msgstr "語言套件"
+
+#: includes/functions.php:152
+msgid "Chinese (Hong Kong)"
+msgstr "中文 (香港)"
+
+#: includes/functions.php:137
+msgid "Silesian"
+msgstr "西萊亞西文"
+
+#: admin/admin.php:489
+msgid "Saving translation failed."
+msgstr "譯文儲存失敗。"
+
+#: admin/admin.php:487
+msgid "Translation saved."
+msgstr "譯文已儲存。"
+
+#: admin/includes/terms-translation.php:172
+msgid "Tagline"
+msgstr "網站說明"
+
+#: admin/includes/terms-translation.php:163
+msgid "Site Title"
+msgstr "網站標題"
+
+#: admin/includes/terms-translation.php:107
+msgid "-- Select Language to Edit --"
+msgstr "-- 選取語言以編輯 --"
+
+#: admin/admin.php:275 admin/admin.php:348
+msgid "You are not allowed to edit translations."
+msgstr "目前的登入身分沒有編輯譯文的權限。"
+
+#: admin/admin.php:144 admin/admin.php:145 admin/admin.php:423
+msgid "Terms Translation"
+msgstr "字詞譯文"
+
+#: admin/admin.php:116 admin/admin.php:117
+msgid "Languages"
+msgstr "內容語言"
+
+#: admin/admin.php:51
+msgid "The changes you made will be lost if you navigate away from this page."
+msgstr "如果離開這個頁面，便會失去之前所做的全部變更。"
+
+#: includes/rest-api.php:199
+msgid "Failed to duplicate a post."
+msgstr "無法複製文章。"
+
+#: includes/rest-api.php:38
+msgid "You are not allowed to access posts in the requested locale."
+msgstr "目前的登入身分沒有存取要求的地區語言文章的權限。"
+
+#: includes/rest-api.php:190
+msgid "The requested locale is not available."
+msgstr "要求的地區語言無法使用。"
+
+#: includes/rest-api.php:71 includes/rest-api.php:89 includes/rest-api.php:174
+msgid "The requested post was not found."
+msgstr "找不到要求的文章。"
+
+#: includes/functions.php:37
+msgid "German (Switzerland) (Informal)"
+msgstr "德文 (瑞士) (非正式)"
+
+#: admin/includes/post.php:289 admin/includes/post.php:308
+msgid "Add Translation"
+msgstr "新增譯文"
+
+#: includes/functions.php:110
+msgid "Dutch (Formal)"
+msgstr "荷蘭文 (正式)"
+
+#: includes/functions.php:67
+msgid "French (Canada)"
+msgstr "法文 (加拿大)"
+
+#: includes/functions.php:54
+msgid "Spanish (Guatemala)"
+msgstr "西班牙文 (瓜地馬拉)"
+
+#: includes/functions.php:50
+msgid "Spanish (Argentina)"
+msgstr "西班牙文 (阿根廷)"
+
+#: includes/functions.php:27
+msgid "Cebuano"
+msgstr "宿霧文"
+
+#: includes/functions.php:19
+msgid "South Azerbaijani"
+msgstr "南亞塞拜然文"
+
+#. Author URI of the plugin
+msgid "https://ideasilo.wordpress.com/"
+msgstr "https://ideasilo.wordpress.com/"
+
+#. Author of the plugin
+msgid "Takayuki Miyoshi"
+msgstr "Takayuki Miyoshi"
+
+#. Description of the plugin
+msgid "A straight-forward multilingual plugin. No more double-digit custom DB tables or hidden HTML comments that could cause you headaches later on."
+msgstr "簡單易用的多語系外掛。不再需要在資料庫中建立大量自訂資料表，或是隱藏將來會造成極大困擾的 HTML 註解。"
+
+#. Plugin URI of the plugin
+msgid "https://ideasilo.wordpress.com/bogo/"
+msgstr "https://ideasilo.wordpress.com/bogo/"
+
+#: includes/widgets.php:49
+msgid "Title:"
+msgstr "標題:"
+
+#: includes/widgets.php:21 includes/widgets.php:29
+msgid "Language Switcher"
+msgstr "語言切換器"
+
+#: includes/widgets.php:15
+msgid "Language switcher widget by Bogo plugin"
+msgstr "Bogo 提供的語言切換器小工具。"
+
+#: includes/functions.php:153
+msgid "Chinese (Taiwan)"
+msgstr "中文 (台灣)"
+
+#: includes/functions.php:151
+msgid "Chinese (China)"
+msgstr "中文 (中國)"
+
+#: includes/functions.php:150
+msgid "Vietnamese"
+msgstr "越南文"
+
+#: includes/functions.php:149
+msgid "Uzbek"
+msgstr "烏茲別克文"
+
+#: includes/functions.php:148
+msgid "Urdu"
+msgstr "烏都文"
+
+#: includes/functions.php:147
+msgid "Ukrainian"
+msgstr "烏克蘭文"
+
+#: includes/functions.php:146
+msgid "Uighur"
+msgstr "維吾爾文"
+
+#: includes/functions.php:145
+msgid "Tatar"
+msgstr "韃靼文"
+
+#: includes/functions.php:144
+msgid "Turkish"
+msgstr "土耳其文"
+
+#: includes/functions.php:143
+msgid "Tagalog"
+msgstr "塔加拉族文"
+
+#: includes/functions.php:142
+msgid "Thai"
+msgstr "泰文"
+
+#: includes/functions.php:141
+msgid "Tajik"
+msgstr "塔吉克文"
+
+#: includes/functions.php:140
+msgid "Telugu"
+msgstr "特拉古文"
+
+#: includes/functions.php:138
+msgid "Tamil"
+msgstr "坦米爾文"
+
+#: includes/functions.php:136
+msgid "Swahili"
+msgstr "斯瓦希里文"
+
+#: includes/functions.php:135
+msgid "Sundanese"
+msgstr "巽丹文"
+
+#: includes/functions.php:134
+msgid "Swedish"
+msgstr "瑞典文"
+
+#: includes/functions.php:133
+msgid "Serbian"
+msgstr "塞爾維亞文"
+
+#: includes/functions.php:132
+msgid "Albanian"
+msgstr "阿爾巴尼亞文"
+
+#: includes/functions.php:131
+msgid "Somali"
+msgstr "索馬利亞文"
+
+#: includes/functions.php:129
+msgid "Slovenian"
+msgstr "斯洛維尼亞文"
+
+#: includes/functions.php:127
+msgid "Slovak"
+msgstr "斯洛伐克文"
+
+#: includes/functions.php:126
+msgid "Sinhala"
+msgstr "僧伽羅文"
+
+#: includes/functions.php:124
+msgid "Sanskrit"
+msgstr "梵文"
+
+#: includes/functions.php:123
+msgid "Russian"
+msgstr "俄文"
+
+#: includes/functions.php:122
+msgid "Romanian"
+msgstr "羅馬尼亞文"
+
+#: includes/functions.php:117
+msgid "Portuguese (Portugal)"
+msgstr "葡萄牙文 (葡萄牙)"
+
+#: includes/functions.php:120
+msgid "Portuguese (Brazil)"
+msgstr "葡萄牙文 (巴西)"
+
+#: includes/functions.php:116
+msgid "Pashto"
+msgstr "普什圖文"
+
+#: includes/functions.php:115
+msgid "Polish"
+msgstr "波蘭文"
+
+#: includes/functions.php:114
+msgid "Punjabi"
+msgstr "旁遮普文"
+
+#: includes/functions.php:113
+msgid "Ossetic"
+msgstr "奧塞提文"
+
+#: includes/functions.php:112
+msgid "Occitan"
+msgstr "奧西坦文"
+
+#: includes/functions.php:111
+msgid "Norwegian (Nynorsk)"
+msgstr "挪威文 (尼洛斯克)"
+
+#: includes/functions.php:109
+msgid "Dutch"
+msgstr "荷蘭文"
+
+#: includes/functions.php:107
+msgid "Nias"
+msgstr "尼亞斯文"
+
+#: includes/functions.php:106
+msgid "Nepali"
+msgstr "尼泊爾文"
+
+#: includes/functions.php:105
+msgid "Norwegian (Bokmål)"
+msgstr "挪威文 (巴克摩)"
+
+#: includes/functions.php:104
+msgid "Burmese"
+msgstr "緬甸文"
+
+#: includes/functions.php:103
+msgid "Maltese"
+msgstr "馬爾他文"
+
+#: includes/functions.php:102
+msgid "Malay"
+msgstr "馬來文"
+
+#: includes/functions.php:101
+msgid "Marathi"
+msgstr "馬拉提文"
+
+#: includes/functions.php:100
+msgid "Mongolian"
+msgstr "蒙古文"
+
+#: includes/functions.php:99
+msgid "Malayalam"
+msgstr "馬來亞拉姆文"
+
+#: includes/functions.php:98
+msgid "Macedonian"
+msgstr "馬其頓文"
+
+#: includes/functions.php:97
+msgid "Malagasy"
+msgstr "馬達加斯加文"
+
+#: includes/functions.php:96
+msgid "Latvian"
+msgstr "拉脫維亞文"
+
+#: includes/functions.php:95
+msgid "Lithuanian"
+msgstr "立陶宛文"
+
+#: includes/functions.php:94
+msgid "Lao"
+msgstr "寮文"
+
+#: includes/functions.php:93
+msgid "Limburgish"
+msgstr "林堡文"
+
+#: includes/functions.php:92
+msgid "Korean"
+msgstr "韓文"
+
+#: includes/functions.php:91
+msgid "Kannada"
+msgstr "坎那達文"
+
+#: includes/functions.php:90
+msgid "Khmer"
+msgstr "高棉文"
+
+#: includes/functions.php:89
+msgid "Kazakh"
+msgstr "哈薩克文"
+
+#: includes/functions.php:87
+msgid "Georgian"
+msgstr "喬治亞文"
+
+#: includes/functions.php:86
+msgid "Javanese"
+msgstr "爪哇文"
+
+#: includes/functions.php:85
+msgid "Japanese"
+msgstr "日文"
+
+#: includes/functions.php:84
+msgid "Italian"
+msgstr "義大利文"
+
+#: includes/functions.php:83
+msgid "Icelandic"
+msgstr "冰島文"
+
+#: includes/functions.php:82
+msgid "Indonesian"
+msgstr "印尼文"
+
+#: includes/functions.php:81
+msgid "Armenian"
+msgstr "亞美尼亞文"
+
+#: includes/functions.php:80
+msgid "Hungarian"
+msgstr "匈牙利文"
+
+#: includes/functions.php:79
+msgid "Haitian"
+msgstr "海地克裏奧爾文"
+
+#: includes/functions.php:77
+msgid "Croatian"
+msgstr "克羅埃西亞文"
+
+#: includes/functions.php:76
+msgid "Hindi"
+msgstr "印度文"
+
+#: includes/functions.php:75
+msgid "Hebrew"
+msgstr "希伯來文"
+
+#: includes/functions.php:74
+msgid "Hazaragi"
+msgstr "哈撒拉基文"
+
+#: includes/functions.php:73
+msgid "Gujarati"
+msgstr "古吉拉特文"
+
+#: includes/functions.php:72
+msgid "Galician"
+msgstr "加里西亞文"
+
+#: includes/functions.php:71
+msgid "Scottish Gaelic"
+msgstr "蘇格蘭蓋爾文"
+
+#: includes/functions.php:70
+msgid "Irish"
+msgstr "愛爾蘭文"
+
+#: includes/functions.php:69
+msgid "Frisian"
+msgstr "夫里斯蘭文"
+
+#: includes/functions.php:66
+msgid "French (Belgium)"
+msgstr "法文 (比利時)"
+
+#: includes/functions.php:65
+msgid "French (France)"
+msgstr "法文 (法國)"
+
+#: includes/functions.php:64
+msgid "Faroese"
+msgstr "法羅文"
+
+#: includes/functions.php:63
+msgid "Finnish"
+msgstr "芬蘭文"
+
+#: includes/functions.php:62
+msgid "Persian"
+msgstr "波斯文"
+
+#: includes/functions.php:61
+msgid "Basque"
+msgstr "巴斯克文"
+
+#: includes/functions.php:60
+msgid "Estonian"
+msgstr "愛沙尼亞文"
+
+#: includes/functions.php:59
+msgid "Spanish (Venezuela)"
+msgstr "西班牙文 (委內瑞拉)"
+
+#: includes/functions.php:56
+msgid "Spanish (Peru)"
+msgstr "西班牙文 (祕魯)"
+
+#: includes/functions.php:55
+msgid "Spanish (Mexico)"
+msgstr "西班牙文 (墨西哥)"
+
+#: includes/functions.php:52
+msgid "Spanish (Colombia)"
+msgstr "西班牙文 (哥倫比亞)"
+
+#: includes/functions.php:51
+msgid "Spanish (Chile)"
+msgstr "西班牙文 (智利)"
+
+#: includes/functions.php:49
+msgid "Spanish (Spain)"
+msgstr "西班牙文 (西班牙)"
+
+#: includes/functions.php:48
+msgid "Esperanto"
+msgstr "世界文"
+
+#: includes/functions.php:47
+msgid "English (South Africa)"
+msgstr "英文 (南非)"
+
+#: includes/functions.php:46
+msgid "English (New Zealand)"
+msgstr "英文 (紐西蘭)"
+
+#: includes/functions.php:45
+msgid "English (UK)"
+msgstr "英文 (英國)"
+
+#: includes/functions.php:44
+msgid "English (Canada)"
+msgstr "英文 (加拿大)"
+
+#: includes/functions.php:43
+msgid "English (Australia)"
+msgstr "英文 (澳大利亞)"
+
+#: includes/functions.php:42
+msgid "English (United States)"
+msgstr "英文 (美國)"
+
+#: includes/functions.php:41
+msgid "Greek"
+msgstr "希臘文"
+
+#: includes/functions.php:39
+msgid "Dhivehi"
+msgstr "迪培希文"
+
+#: includes/functions.php:36
+msgid "German (Switzerland)"
+msgstr "德文 (瑞士)"
+
+#: includes/functions.php:34
+msgid "German (Formal)"
+msgstr "德文 (正式)"
+
+#: includes/functions.php:33
+msgid "German"
+msgstr "德文"
+
+#: includes/functions.php:32
+msgid "Danish"
+msgstr "丹麥文"
+
+#: includes/functions.php:31
+msgid "Welsh"
+msgstr "威爾斯文"
+
+#: includes/functions.php:30
+msgid "Czech"
+msgstr "捷克文"
+
+#: includes/functions.php:29
+msgid "Corsican"
+msgstr "科西嘉文"
+
+#: includes/functions.php:28
+msgid "Central Kurdish"
+msgstr "中部庫德文"
+
+#: includes/functions.php:26
+msgid "Catalan"
+msgstr "加泰羅尼亞文"
+
+#: includes/functions.php:25
+msgid "Bosnian"
+msgstr "波士尼亞文"
+
+#: includes/functions.php:24
+msgid "Tibetan"
+msgstr "藏文"
+
+#: includes/functions.php:23
+msgid "Indian Bengali"
+msgstr "孟加拉文 (印度)"
+
+#: includes/functions.php:22
+msgid "Bangla"
+msgstr "孟加拉文"
+
+#: includes/functions.php:21
+msgid "Bulgarian"
+msgstr "保加利亞文"
+
+#: includes/functions.php:20
+msgid "Belarusian"
+msgstr "白羅斯文"
+
+#: includes/functions.php:18
+msgid "Azerbaijani"
+msgstr "亞塞拜然文"
+
+#: includes/functions.php:17
+msgid "Assamese"
+msgstr "阿薩姆文"
+
+#: includes/functions.php:16
+msgid "Moroccan Arabic"
+msgstr "摩洛哥阿拉伯文"
+
+#: includes/functions.php:15
+msgid "Arabic"
+msgstr "阿拉伯文"
+
+#: includes/functions.php:14
+msgid "Aragonese"
+msgstr "亞拉岡文"
+
+#: includes/functions.php:13
+msgid "Amharic"
+msgstr "阿姆哈拉文"
+
+#: includes/functions.php:12
+msgid "Afrikaans"
+msgstr "南非荷蘭文"
+
+#: admin/includes/user.php:64
+msgid "This user is allowed to access the following locales:"
+msgstr "這個使用者擁有存取以下地區語言的權限:"
+
+#: admin/includes/post.php:246 includes/block-editor/index.js:1
+msgid "Translations"
+msgstr "譯文"
+
+#: admin/includes/post.php:129
+msgid "Translate into %s"
+msgstr "翻譯為「%s」"
+
+#: admin/includes/post.php:126
+msgid "Edit %s translation"
+msgstr "編輯「%s」譯文"
+
+#: admin/includes/post.php:86
+msgid "Show all locales"
+msgstr "顯示全部地區語言"
+
+#: admin/includes/user.php:61 admin/includes/post.php:21
+msgid "Locale"
+msgstr "地區語言"
+
+#: admin/admin.php:485
+msgid "English (United States) activated."
+msgstr "英文 (美國) 已啟用。"
+
+#: admin/admin.php:483
+msgid "English (United States) deactivated."
+msgstr "英文 (美國) 已停用。"
+
+#: admin/admin.php:481
+msgid "Translation uninstall failed."
+msgstr "語言套件解除安裝失敗。"
+
+#: admin/admin.php:479
+msgid "Translation uninstalled successfully."
+msgstr "語言套件已成功解除安裝。"
+
+#: admin/admin.php:473
+msgid "Translation install failed."
+msgstr "語言套件安裝失敗。"
+
+#: admin/admin.php:471
+msgid "Translation installed successfully."
+msgstr "語言套件已成功安裝。"
+
+#: admin/includes/language-packs.php:292
+msgid "Deactivate"
+msgstr "停用"
+
+#: admin/includes/language-packs.php:284
+msgid "Activate"
+msgstr "啟用"
+
+#: admin/includes/language-packs.php:169
+msgid "Active"
+msgstr "使用中"
+
+#: admin/includes/language-packs.php:173
+msgid "Inactive"
+msgstr "非使用中"
+
+#: admin/includes/language-packs.php:14 admin/includes/post.php:203
+#: admin/includes/post.php:238 includes/block-editor/index.js:1
+msgid "Language"
+msgstr "語言"
+
+#. Plugin Name of the plugin
+msgid "Bogo"
+msgstr "Bogo"
+
+#. translators: followed by available languages list
+#: admin/includes/nav-menu.php:36 admin/includes/widgets.php:22
+msgid "Displayed on pages in"
+msgstr "顯示語言"

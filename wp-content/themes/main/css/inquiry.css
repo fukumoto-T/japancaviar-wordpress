@@ -1,0 +1,373 @@
+@charset "UTF-8";
+
+/* ===========================================================
+
+お問い合わせ
+
+=========================================================== */
+
+/*------------------------------------------------------------
+	共通部分
+------------------------------------------------------------*/
+.inquiry input,
+.inquiry textarea {
+	border: 1px solid #e4e4e4;
+	padding: 7px 15px;
+	font-size: 1.4rem;
+	font-family: "リュウミン R-KL", "ヒラギノ明朝 Pro W3", "Hiragino Mincho Pro", "HiraMinProN-W3", "游明朝", "Yu Mincho", "游明朝体", "YuMincho", "HGS明朝E", "ＭＳ Ｐ明朝", "MS PMincho", serif !important;
+}
+
+.inquiry textarea {
+	resize: none;
+}
+
+.inquiry .content {
+	padding-top: 0;
+}
+
+.inquiry .txt_box {
+	margin-bottom: 60px;
+	text-align: center;
+}
+.inquiry .contact__form-table {
+	margin-bottom: 30px;
+}
+
+
+@media screen and (min-width: 768px) {
+	.inquiry input,
+	.inquiry textarea {
+		font-size: 1.6rem;
+		padding: 15px 30px;
+	}
+	.inquiry .txt_box {
+		margin-bottom: 120px;
+	}
+	.inquiry .contact__form-table {
+		margin-bottom: 90px;
+	}
+}
+@media screen and (min-width: 992px) {
+	.inquiry input,
+	.inquiry textarea {
+		font-size: 1.8rem;
+	}
+	.inquiry .txt_box {
+		margin-bottom: 200px;
+	}
+}
+
+/*------------------------------------------------------------
+	フォーム部分
+------------------------------------------------------------*/
+.inquiry .contact__form-ttl {
+	text-align: center;
+	font-size: 2rem;
+	font-family: "リュウミン B-KL", "ヒラギノ明朝 Pro W3" , "Hiragino Mincho Pro" , "HiraMinProN-W3" , "游明朝" , "Yu Mincho" , "游明朝体" , "YuMincho" , "HGS明朝E" , "ＭＳ Ｐ明朝" , "MS PMincho" , serif;
+    font-weight: bold;
+    line-height: 1;
+    margin-bottom: 30px;
+}
+
+.inquiry .contact__form-table th {
+	text-align: left;
+    width: 100%;
+    display: block;
+    padding-bottom: 10px;
+    font-family: "リュウミン B-KL", "ヒラギノ明朝 Pro W3", "Hiragino Mincho Pro", "HiraMinProN-W3", "游明朝", "Yu Mincho", "游明朝体", "YuMincho", "HGS明朝E", "ＭＳ Ｐ明朝", "MS PMincho", serif;
+    font-weight: bold;
+    font-size: 1.4rem;
+}
+.inquiry .contact__form-table th .required {
+	position: relative;
+}
+.inquiry .contact__form-table th .required::before {
+	content: "*";
+	position: absolute;
+	top: -2px;
+    right: -10px;
+    font-size: 1.2rem;
+	color: #b54f4f;
+}
+.inquiry .contact__form-table td {
+	display: block;
+	width: 100%;
+	padding-bottom: 25px;
+	font-size: 1.4rem;
+}
+.inquiry .contact__form-table td input {
+	width: 100%;
+	height: 50px;
+}
+
+.inquiry .contact__form-table td textarea {
+	width: 100%;
+	min-height: 150px;
+}
+.inquiry .submit {
+	text-align: center;
+}
+
+.inquiry .submit_button {
+	display: inline-block;
+    position: relative;
+    top: 0;
+    width: 100%;
+    max-width: 400px;
+    line-height: 1.4;
+    border: solid 1px #000;
+    color: #000;
+    text-align: center;
+    transition: 0.3s ease-in-out;
+    
+}
+.inquiry .submit_button::before, 
+.inquiry .submit_button::after {
+	transition: 0.3s ease-in-out;
+}
+
+.inquiry .submit_button:before {
+	content: "";
+    position: absolute;
+    right: 30px;
+    bottom: -4px;
+    left: 30px;
+    height: 1px;
+    background: #000;
+    opacity: 1;
+}
+
+.inquiry .contact__form-table td .submit_button input {
+	height: auto;
+	border: none;
+}
+.inquiry .submit_button span {
+    display: block;
+}
+.inquiry .submit_button span:before {
+	right: 30px;
+    width: 12px;
+}
+.inquiry .submit_button span:before,
+.inquiry .submit_button span:after {
+	content: "";
+    position: absolute;
+    top: 50%;
+    background: #000;
+    height: 1px;
+}
+.inquiry .submit_button span:after {
+	    right: 23px;
+    width: 7px;
+    -webkit-transform: rotate(225deg);
+    transform: rotate(225deg);
+    transform-origin: left center;
+}
+
+.inquiry .submit_button input {
+	width: 100%;
+	padding: 15px 0px;
+	font-size: 1.4rem;
+}
+
+@media screen and (min-width: 768px) {
+	.inquiry .contact__form-ttl {
+	    margin-bottom: 60px;
+	    font-size: 2.4rem;
+	}
+
+	.inquiry .contact__form-table th,
+	.inquiry .contact__form-table td {
+		padding-bottom: 35px;
+		font-size: 1.6rem;
+	}
+	.inquiry .contact__form-table td.contact_textarea {
+		padding-bottom: 25px;
+	}
+
+	.inquiry .contact__form-table th {
+	    width: 25%;
+	    vertical-align: top;
+	    padding-top: 13px;
+	    display: table-cell;
+	}
+
+	.inquiry .contact__form-table td textarea {
+		min-height: 300px;
+	}
+	.inquiry .submit {
+		text-align: left;
+	}
+
+	.inquiry .submit_button {
+		max-width: 420px;
+		margin-bottom: 60px;
+	}
+	.inquiry .submit_button:hover {
+		top: 5px;
+	    border-color: #7a88a9;
+	    color: #7a88a9;
+	}
+	.inquiry .submit_button:before {
+		bottom: -5px;
+	}
+	.inquiry .submit_button:hover:before {
+		opacity: 0;
+	    right: 50%;
+	    left: 50%;
+	}
+	.inquiry .submit_button:hover span:before,
+	.inquiry .submit_button:hover span:after {
+		background: #7a88a9;
+	}
+	.inquiry .submit_button input {
+		font-size: 1.8rem;
+		padding: 20px 0px;
+	}
+
+} /* ----- media END ----- */
+
+@media screen and (min-width: 992px) {
+	.inquiry .contact__form-table th {
+		font-size: 1.8rem;
+	}
+	.inquiry .contact__form-ttl {
+		font-size: 2.4rem;
+	}
+	.inquiry .submit_button span:before {
+		width: 16px;
+	}
+	.inquiry .submit_button {
+		margin-bottom: 12px;
+	}
+	.inquiry .contact__form-table td textarea {
+		margin-bottom: 16px;
+	}
+} /* ----- media END ----- */
+
+
+
+/*------------------------------------------------------------
+	お電話でのお問い合わせ
+------------------------------------------------------------*/
+.inquiry .contact_tel {
+	background: #fff;
+    color: #000;
+}
+
+.inquiry .contact_tel li {
+	text-align: center;
+}
+
+.inquiry .contact_tel li:first-child {
+	font-size:1.6rem;
+	margin-bottom: 15px;
+	font-weight: bold;
+}
+
+.inquiry .contact_tel li .ico-tel {
+	position: absolute;
+    font-size: 1.8rem;
+    left: 25px;
+    top: 34%;
+}
+.inquiry .contact_tel .btn_01 a {
+	padding: 10px 20px 10px 30px;
+}
+
+.inquiry .contact_tel .btn_01 span {
+	padding:0;
+	display: inline-block;
+}
+
+.inquiry .response__tel-sp {
+	display: initial;
+	padding-left: 10px;
+	padding-right: 5px;
+	    text-align: center;
+	    font-size: 1.2rem;
+}
+.inquiry .response__tel-sp.tel_number {
+	font-size: 2.2rem;
+}
+.inquiry .response__tel-pc .tel_number .reception_time .maven {
+	font-family: 'Maven Pro', sans-serif;
+	font-weight: 500;
+	letter-spacing: 0.5px;
+}
+.inquiry .contact_tel .gothic {
+	font-size: 1.2rem;
+	padding-left: 5px;
+}
+
+
+
+@media screen and (min-width: 768px) {
+	.inquiry .contact_tel {
+		padding: 30px 20px;
+		background: #edeff4;
+    	color: #7a88a9;
+    	border: none;
+	}
+	.inquiry .contact_tel li:first-child {
+		font-size: 2rem;
+		padding-top: 15px;
+		border-right: 1px solid #c4c9d5;
+		margin-bottom: 0;
+		font-weight: normal;
+	}
+	.inquiry .contact_tel ul {
+		display: -webkit-box;
+	    display: -webkit-flex;
+	    display: flex;
+	    -webkit-flex-wrap: wrap;
+	    flex-wrap: wrap;
+	    margin: 0 -30px;
+	}
+	.inquiry .contact_tel li {
+		flex-basis: 50%;
+	    max-width: 50%;
+	    padding: 0 30px;
+	    margin-bottom: 0;
+	    text-align: center;
+	    line-height: 1.35;
+	}
+	.inquiry .response__tel-pc .tel_number {
+		font-size: 3.2rem;
+		    letter-spacing: 3px;
+		    position: relative;
+		    max-width: 300px;
+	    	margin: auto;
+	    	text-align: center;
+	    	padding-left: 20px;
+	}
+	.inquiry .response__tel-pc .tel_number:before {
+		content: "\e904";
+	    left: 0;
+	    font-family: 'japancaviar';
+	    position: absolute;
+	    font-size: 3.2rem;
+	    top: 20%;
+	    font-weight: normal;
+	}
+	.inquiry .response__tel-pc .tel_number .reception_time {
+		font-size: 1.3rem;
+	    letter-spacing: 2px;
+	        font-family: "リュウミン R-KL", "ヒラギノ明朝 Pro W3", "Hiragino Mincho Pro", "HiraMinProN-W3", "游明朝", "Yu Mincho", "游明朝体", "YuMincho", "HGS明朝E", "ＭＳ Ｐ明朝", "MS PMincho", serif;
+	}
+	.inquiry .response__tel-pc .tel_number .reception_time .gothic {
+		font-size: 1.2rem;
+		padding-left: 3px;
+	}
+} /* ----- media END ----- */
+
+
+@media screen and (min-width: 992px) {
+
+	.inquiry .response__tel-pc .tel_number {
+		padding-left: 0;
+	}
+	.inquiry .response__tel-pc .tel_number:before {
+	    left: -20px;
+	}
+}

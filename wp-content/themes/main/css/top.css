@@ -1,0 +1,1047 @@
+@charset "UTF-8";
+
+/* ===========================================================
+
+トップページ
+
+=========================================================== */
+
+/*------------------------------------------------------------
+	MV
+------------------------------------------------------------*/
+.mv__inner a {
+    color: #fff;
+}
+
+/* 読み込み時に縦並びになるのを解消  */
+.mv_slide {
+    opacity: 0;
+    transition: .3s;
+}
+
+.mv_slide.slick-initialized {
+    opacity: 1;
+}
+
+[class*="mv_slide__item_"] {
+    height: -webkit-calc(100vh - 220px);
+    height: calc(100vh - 220px);
+    min-height: 400px;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: 50% 50%;
+}
+
+[class*="mv_slide__item_"] a {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* ------------スライドメニュー SP ------------*/
+
+
+/*
+.mv_slide__item_00 {
+    background-image: url(https://www.japancaviar.jp/wp-content/themes/main/images/top/mv_2026mothersday-sp_v3.jpg);
+}
+*/
+
+/*
+.mv_slide__item_00_1 {
+    background-image: url(https://www.japancaviar.jp/wp-content/themes/main/images/top/mv20240906sp_v2.jpg);
+}
+*/
+
+.mv_slide__item_01 {
+    background-image: url(https://www.japancaviar.jp/wp-content/themes/main/images/top/mv20240621sp.jpg);
+}
+
+/*
+.mv_slide__item_03 {
+    background-image: url(https://www.japancaviar.jp/wp-content/themes/main/images/top/mv20240112_02sp.jpg);
+}
+
+.mv_slide__item_04 {
+    background-image: url(https://www.japancaviar.jp/wp-content/themes/main/images/about/img-kv02_sp.jpg);
+}
+*/
+
+.mv_slide__item_05 {
+    background-image: url(https://www.japancaviar.jp/wp-content/themes/main/images/top/mv_02_sp.jpg);
+}
+
+
+/* 英語 */
+.en-US .mv_slide__item_01 {
+    background-image: url(../images/top/mv_01_sp.jpg);
+}
+
+.en-US .mv_slide__item_02 {
+    background-image: url(../images/top/mv_02_sp.jpg);
+}
+
+/* 中文 */
+/* .zh-TW .mv_slide__item_01 { background-image: url(../images/top/mv_01_sp_tw.jpg); } */
+.zh-TW .mv_slide__item_01 {
+    background-image: url(../images/top/mv_01_sp.jpg);
+}
+
+.zh-TW .mv_slide__item_02 {
+    background-image: url(../images/top/mv_02_sp.jpg);
+}
+
+.mv_slide__txt {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    color: #fff;
+    font-size: 3rem;
+    text-align: center;
+}
+
+.mv_slide__txt--above {
+    top: 12%;
+}
+
+.mv_slide__txt--below {
+    bottom: 12%;
+}
+
+.mv_slide__txt_s {
+    /*font-size: 1.8rem;*/
+    font-size: 1.4rem;
+}
+
+.mv_slide__txt_m {
+    font-size: 2.2rem;
+}
+
+.mv_slide__txt_l {
+    font-size: 2.5rem;
+}
+
+.mv_slide__btn {
+    display: inline-block;
+    margin-top: 1em;
+    padding: 5px 30px;
+    border: solid 1px #fff;
+    font-size: 1.5rem;
+}
+
+.mv_slide__btn_dark {
+    display: inline-block;
+    margin-top: 1em;
+    padding: 5px 30px;
+    border: solid 1px #333333;
+    font-size: 1.5rem;
+}
+
+/* インジケーター */
+.mv_slide .slick-dots {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    padding: 10px 5px 0;
+}
+
+.mv_slide .slick-dots li {
+    padding: 0 3px;
+}
+
+.mv_slide .slick-dots button {
+    position: relative;
+    display: block;
+    padding: 8px 0;
+    width: 30px;
+    line-height: 0;
+    font-size: 0;
+    transition: .3s;
+}
+
+.mv_slide .slick-dots button::before,
+.mv_slide .slick-dots button::after {
+    content: "";
+    position: absolute;
+    top: 5px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    transition: transform .3s;
+}
+
+.mv_slide .slick-dots button::before {
+    background: #e4e4e4;
+}
+
+.mv_slide .slick-dots button::after {
+    background: #000;
+    -webkit-transform: scale(0, 1);
+    transform: scale(0, 1);
+    -webkit-transform-origin: right top;
+    transform-origin: right top;
+}
+
+.mv_slide .slick-dots .slick-active button::after {
+    -webkit-transform: scale(1, 1);
+    transform: scale(1, 1);
+    -webkit-transform-origin: left top;
+    transform-origin: left top;
+}
+
+@media screen and (min-width: 768px) {
+    .mv_slide {
+        max-width: 1440px;
+        margin-right: auto;
+        margin-left: auto;
+    }
+
+    [class*="mv_slide__item_"] {
+        height: 50vw;
+        max-height: 720px;
+    }
+
+
+    /* ------------スライドメニュー PC------------ */
+    /* 日本語 */
+
+
+    /*
+    .mv_slide__item_00 {
+        background-image: url(https://www.japancaviar.jp/wp-content/themes/main/images/top/mv_2026mothersday-pc_v2.jpg);
+    }
+    */
+  
+    /*
+    .mv_slide__item_00_1 {
+        background-image: url(https://www.japancaviar.jp/wp-content/themes/main/images/top/mv20240906pc.jpg);
+    }
+    */
+    
+    .mv_slide__item_01 {
+        background-image: url(https://www.japancaviar.jp/wp-content/themes/main/images/top/mv20240621pc.jpg);
+    }
+
+    /*
+    .mv_slide__item_03 {
+        ß background-image: url(https://www.japancaviar.jp/wp-content/themes/main/images/top/mv20240112_02pc.jpg);
+    }
+
+    .mv_slide__item_04 {
+        background-image: url(../images/about/img-kv02_pc.jpg);
+    }
+    */
+
+    .mv_slide__item_05 {
+        background-image: url(../images/top/mv_02_pc.jpg);
+    }
+
+    /* 英語 */
+    .en-US .mv_slide__item_01 {
+        background-image: url(../images/top/mv_01_pc.jpg);
+    }
+
+    .en-US .mv_slide__item_02 {
+        background-image: url(../images/top/mv_02_pc.jpg);
+    }
+
+    /* 中文 */
+    /* .zh-TW .mv_slide__item_01 { background-image: url(../images/top/mv_01_pc_tw.jpg); } */
+    .zh-TW .mv_slide__item_01 {
+        background-image: url(../images/top/mv_01_pc.jpg);
+    }
+
+    .zh-TW .mv_slide__item_02 {
+        background-image: url(../images/top/mv_02_pc.jpg);
+    }
+
+    .mv_slide__txt {
+        left: 5%;
+        top: 50%;
+        bottom: auto;
+        width: 50%;
+        text-align: left;
+        transform: translateY(-50%);
+    }
+
+}
+
+/* ----- media END ----- */
+
+@media screen and (min-width: 992px) {
+    [class*="mv_slide__item_"] {
+        height: 50vw;
+        max-height: 720px;
+        height: -webkit-calc(100vh - 250px);
+        height: calc(100vh - 250px);
+    }
+
+    .mv_slide__txt {}
+
+
+    .mv_slide__txt_s {
+        /*font-size: 2.2rem;*/
+        font-size: 1.4rem;
+    }
+
+    .mv_slide__txt_m {
+        font-size: 3.4rem;
+    }
+
+    .mv_slide__txt_l {
+        font-size: 3.4rem;
+    }
+
+    .mv_slide__btn {
+        padding: 5px 30px;
+        font-size: 2.0rem;
+    }
+
+    .mv_slide .slick-dots li {
+        padding: 0 5px;
+    }
+
+    .mv_slide .slick-dots button {
+        width: 45px;
+    }
+}
+
+/* ----- media END ----- */
+
+@media screen and (min-width: 1200px) {}
+
+/* ----- media END ----- */
+
+@media screen and (min-width: 1440px) {
+
+    .mv_slide__txt_s {
+        /*font-size: 3.4rem;*/
+        font-size: 2.5rem;
+    }
+
+    .mv_slide__txt_m {
+        font-size: 5rem;
+    }
+
+    .mv_slide__txt_l {
+        font-size: 5rem;
+    }
+
+    .mv_slide__btn {
+        padding: 5px 30px;
+        font-size: 3.6rem;
+    }
+}
+
+/* ----- media END ----- */
+
+/*------------------------------------------------------------
+	ラインナップ
+------------------------------------------------------------*/
+.lineup_item {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-wrap: wrap;
+    flex-wrap: wrap;
+    margin: -30px -10px 60px;
+}
+
+.lineup_item > li {
+    position: relative;
+    width: 50%;
+    margin-top: 30px;
+    padding: 0 10px 30px;
+}
+
+.lineup_item > li .btn_more {
+    position: absolute;
+    right: 10px;
+    bottom: 0;
+}
+
+.lineup_fig__img {
+    margin: 0 0 15px;
+    text-align: center;
+}
+
+.lineup_fig__txt {
+    margin: 0 0 10px;
+    font-family: "リュウミン B-KL", "ヒラギノ明朝 Pro W3", "Hiragino Mincho Pro", "HiraMinProN-W3", "游明朝", "Yu Mincho", "游明朝体", "YuMincho", "HGS明朝E", "ＭＳ Ｐ明朝", "MS PMincho", serif;
+    font-weight: bold;
+    transition: 0.3s ease-in-out;
+}
+
+.lineup_features {
+    margin: 0 0 15px;
+    font-size: 1.1rem;
+}
+
+.lineup_detail {
+    font-size: 1.1rem;
+}
+
+.lineup_detail__header {
+    display: none;
+}
+
+.lineup_detail__data_id,
+.lineup_detail__data_type {
+    display: none;
+}
+
+.lineup_detail__data_gram,
+.lineup_detail__data_price {
+    line-height: 1.2;
+    font-family: 'Maven Pro', sans-serif;
+}
+
+.lineup_detail__data_gram {
+    width: 20%;
+}
+
+.lineup_detail__data td {
+    padding-bottom: 3px;
+}
+
+.lineup .btn_area .btn_01:not(:last-child) {
+    margin-bottom: 30px;
+}
+
+@media screen and (max-width: 767px) {
+    .lineup_item > li .btn_more a {
+        font-size: 1.0rem;
+    }
+}
+
+/* ----- media END ----- */
+
+@media screen and (min-width: 768px) {
+    .lineup {
+        padding-top: 120px;
+    }
+
+    .lineup_item {
+        margin-top: -60px;
+        margin-right: -3.125vw;
+        margin-left: -3.125vw;
+    }
+
+    .lineup_item > li {
+        margin-top: 60px;
+        padding-right: 3.125vw;
+        padding-left: 3.125vw;
+    }
+
+    .lineup_item > li .btn_more {
+        right: 3.125vw;
+    }
+
+    .lineup_fig__img {
+        overflow: hidden;
+    }
+
+    .lineup_fig__img img {
+        transform: scale(1);
+    }
+
+    .lineup_fig:hover .lineup_fig__img img {
+        transform: scale(1.1);
+    }
+
+    .lineup_fig:hover .lineup_fig__txt {
+        color: #7a88a9;
+    }
+
+    .lineup_features {
+        margin: 0 0 25px;
+    }
+
+    .lineup_detail th {
+        padding: 0 5px 5px;
+    }
+
+    .lineup_detail td {
+        padding: 5px 5px 0 5px;
+    }
+
+    .lineup_detail__header {
+        display: table-row;
+        border-bottom: solid 1px #e4e4e4;
+    }
+
+    .lineup_detail__header_gram {
+        text-align: center;
+    }
+
+    .lineup_detail__data_id,
+    .lineup_detail__data_type {
+        display: table-cell;
+    }
+
+    .lineup_detail__data_id {
+        width: 18%;
+    }
+
+    .lineup_detail__data_type {
+        width: 37%;
+    }
+
+    .lineup_detail__data_gram {
+        width: 18%;
+        text-align: center;
+    }
+
+    .lineup .btn_area {
+        display: -webkit-box;
+        display: -webkit-flex;
+        display: flex;
+        /*justify-content: space-between;*/
+        justify-content: center;
+    }
+
+    .lineup .btn_area .btn_01 {
+        width: -webkit-calc(50% - 3.125vw);
+        width: calc(50% - 3.125vw);
+    }
+
+    .lineup .btn_area .btn_01:not(:last-child) {
+        margin-bottom: 0;
+    }
+}
+
+/* ----- media END ----- */
+
+@media screen and (min-width: 992px) {
+    .lineup {
+        padding-top: 200px;
+    }
+
+    .lineup_item > li {
+        padding-bottom: 45px;
+    }
+
+    .lineup_fig__txt {
+        font-size: 1.8rem;
+    }
+
+    .lineup_features {
+        font-size: 1.2rem;
+    }
+
+    .lineup_detail {}
+}
+
+/* ----- media END ----- */
+
+@media screen and (min-width: 1200px) {
+    .lineup_item > li {
+        width: 33.33333%;
+    }
+}
+
+/* ----- media END ----- */
+@media screen and (min-width: 1392px) {
+
+    .lineup_detail th:first-child,
+    .lineup_detail td:first-child {
+        width: 8em;
+        padding-left: 20px;
+    }
+}
+
+/* ----- media END ----- */
+
+
+/*------------------------------------------------------------
+	お知らせ
+------------------------------------------------------------*/
+.news_list {
+    margin: 0 0 20px;
+}
+
+.news_list > li:first-child {
+    border-top: solid 1px #e4e4e4;
+}
+
+.news_list > li a {
+    display: block;
+    padding: 20px 0;
+    border-bottom: solid 1px #e4e4e4;
+}
+
+.news_list__inner {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+}
+
+.news_list__box_thum,
+.news_list__box_txt {
+    display: table-cell;
+    vertical-align: middle;
+}
+
+.news_list__box_thum {
+    width: 110px;
+    padding: 0 20px 0 0;
+}
+
+.news_list__date {
+    display: block;
+    margin: 0 0 10px;
+    font-size: 1.1rem;
+}
+
+.news_list__ttl {
+    font-size: 1.4rem;
+    font-family: "リュウミン B-KL", "ヒラギノ明朝 Pro W3", "Hiragino Mincho Pro", "HiraMinProN-W3", "游明朝", "Yu Mincho", "游明朝体", "YuMincho", "HGS明朝E", "ＭＳ Ｐ明朝", "MS PMincho", serif;
+    font-weight: bold;
+}
+
+@media screen and (min-width: 768px) {
+    .news_list > li a {
+        position: relative;
+        padding: 20px;
+    }
+
+    .news_list > li a::before {
+        content: "";
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        width: 100%;
+        height: 1px;
+        background: #7a88a9;
+        -webkit-transform: scale(0, 1);
+        transform: scale(0, 1);
+        -webkit-transform-origin: right top;
+        transform-origin: right top;
+        transition: transform .7s ease-in-out;
+    }
+
+    .news_list__box_thum {
+        width: 120px;
+    }
+
+    .news_list__box_thum span {
+        display: block;
+        overflow: hidden;
+    }
+
+    .news_list__box_thum span img {
+        -webkit-transform: scale(1);
+        transform: scale(1);
+    }
+
+    .news_list__ttl {
+        margin: 0 0 10px;
+    }
+
+    /* hover */
+    .news_list > li a:hover {
+        color: #7a88a9;
+    }
+
+    .news_list > li a:hover::before {
+        -webkit-transform: scale(1, 1);
+        transform: scale(1, 1);
+        -webkit-transform-origin: left top;
+        transform-origin: left top;
+    }
+
+    .news_list > li a:hover .news_list__box_thum span img {
+        -webkit-transform: scale(1.1);
+        transform: scale(1.1);
+    }
+}
+
+/* ----- media END ----- */
+
+@media screen and (min-width: 992px) {
+    .news .ttl_primary {
+        display: inline-block;
+    }
+
+    .news_area {
+        width: 100%;
+    }
+
+    .news_area__ttl,
+    .news_area__content {
+        display: table-cell;
+        vertical-align: top;
+    }
+
+    .news_area__ttl {
+        width: 25%;
+    }
+
+    .news_list__date {
+        font-size: 1.2rem;
+    }
+
+    .news_list__ttl {
+        font-size: 1.6rem;
+    }
+
+    .news_list__txt {
+        font-size: 1.4rem;
+    }
+}
+
+/* ----- media END ----- */
+
+@media screen and (min-width: 1200px) {
+    .news_area__ttl {
+        width: 31.7%;
+    }
+
+    .news_list > li a {
+        padding: 30px;
+    }
+
+    .news_list__box_thum {
+        width: 150px;
+        padding: 0 30px 0 0;
+    }
+}
+
+/* ----- media END ----- */
+
+
+/*------------------------------------------------------------
+	歴史
+------------------------------------------------------------*/
+.history {}
+
+.history_concept {
+    margin: 0 0 120px;
+}
+
+.history_concept__img {
+    max-width: 295px;
+    margin: 0 auto 50px;
+}
+
+.history_beginning {
+    margin: 0 0 60px;
+}
+
+.history_list {
+    position: relative;
+    padding: 60px 0 60px 45px;
+}
+
+.history_list::before {
+    content: "";
+    position: absolute;
+    left: 20px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: -webkit-linear-gradient(top, #000, #000 25%, transparent 25%, transparent 100%);
+    background: linear-gradient(to bottom, #000000, #000000 25%, rgba(0, 0, 0, 0) 25%, rgba(0, 0, 0, 0) 100%);
+    background-size: 1px 4px;
+}
+
+.history_list > li {
+    position: relative;
+}
+
+.history_list > li:not(:last-child) {
+    padding-bottom: 30px;
+}
+
+.history_list > li::before,
+.history_list > li::after {
+    content: "";
+    position: absolute;
+}
+
+.history_list > li::before {
+    top: 5px;
+    left: -29px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #292929;
+}
+
+.history_list > li::after {
+    top: 8px;
+    left: -26px;
+    width: 2px;
+    height: 2px;
+    background: #cdcdcd;
+}
+
+.history_list__box--img {
+    margin-top: 15px;
+}
+
+.history_list__num {
+    margin: 0 0 15px;
+}
+
+.history_list__num img {
+    width: 60px;
+}
+
+
+.history_list__child {
+    margin: 0 0 0 20px;
+}
+
+.history_list__child > dt img {
+    width: 20px;
+}
+
+.history_list__child > dd {
+    margin: -25px 0 10px 40px;
+}
+
+@media screen and (max-width: 374px) {
+    .history__txt {
+        font-size: 1.3rem;
+    }
+}
+
+/* ----- media END ----- */
+
+@media screen and (min-width: 768px) {
+    .history_concept__img {
+        max-width: 360px;
+    }
+
+    .history_list {
+        padding: 60px 0;
+    }
+
+    .history_list::before {
+        left: 50%;
+    }
+
+    .history_list > li {
+        display: -webkit-box;
+        display: -webkit-flex;
+        display: flex;
+        flex-direction: row-reverse;
+        margin-left: -3.125vw;
+        margin-right: -3.125vw;
+    }
+
+    .history_list > li::before,
+    .history_list > li::after {
+        left: 50%;
+    }
+
+    .history_list > li::before {
+        top: 10px;
+        margin-left: -5px;
+    }
+
+    .history_list > li::after {
+        top: 13px;
+        margin-left: -2px;
+    }
+
+    .history_list__box--txt,
+    .history_list__box--img {
+        width: 50%;
+        padding-right: 3.125vw;
+        padding-left: 3.125vw;
+    }
+
+    .history_list__num img {
+        width: auto;
+        height: 32px;
+    }
+
+    .history_list__child > dt img {
+        width: auto;
+        height: 22px;
+    }
+
+
+    .history_list__child > dd {
+        margin: -25px 0 10px 50px;
+    }
+}
+
+/* ----- media END ----- */
+
+@media screen and (min-width: 992px) {
+    #history {
+        padding-top: 140px;
+        margin-top: -140px;
+    }
+
+    .history_concept {
+        margin: 0 0 200px;
+    }
+
+    .history_concept__img {
+        max-width: 480px;
+        margin: 0 auto 70px;
+    }
+
+    .history_list > li:not(:last-child) {
+        padding-bottom: 60px;
+    }
+
+    .history_list__child {
+        margin: 0 0 0 30px;
+        padding: 10px 0 0;
+    }
+}
+
+/* ----- media END ----- */
+
+@media screen and (min-width: 1200px) {
+    .history_concept__img {
+        max-width: none;
+    }
+}
+
+/* ----- media END ----- */
+
+
+.infomartion {
+    margin-top: 80px;
+}
+
+.infomartion .content__inner {
+    position: relative;
+}
+
+.anniversary__post {
+    margin: 64px -5px 0;
+}
+
+.anniversary__post .slick-slide {
+    padding: 0 5px;
+}
+
+.anniversary__post .slide-arrow.prev-arrow,
+.anniversary__post .slide-arrow.next-arrow {
+    position: absolute;
+}
+
+.anniversary__post .slick-arrow {
+    display: block;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    margin: auto;
+    padding: 0;
+    width: 20px;
+    height: 38px;
+    color: transparent;
+    z-index: 1;
+    transition: opacity 0.5s;
+    z-index: 1;
+}
+
+.anniversary__post .slick-arrow:hover {
+    opacity: 0.7;
+}
+
+.anniversary__post .slick-next::before,
+.anniversary__post .slick-next::after,
+.anniversary__post .slick-prev::before,
+.anniversary__post .slick-prev::after {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    margin: auto;
+    content: "";
+    vertical-align: middle;
+}
+
+.anniversary__post .slick-next::after,
+.anniversary__post .slick-prev::after {
+    width: 26px;
+    height: 26px;
+    border-top: 1px solid #7a88a9;
+    border-right: 1px solid #7a88a9;
+}
+
+.anniversary__post .slick-next {
+    right: -56px;
+}
+
+.anniversary__post .slick-next::after {
+    right: 4px;
+    transform: rotate(45deg);
+}
+
+.anniversary__post .slick-prev {
+    left: -56px;
+}
+
+.anniversary__post .slick-prev::after {
+    left: 4px;
+    transform: rotate(-135deg);
+}
+
+.anniversary__post--img img {
+    height: 100%;
+    object-fit: cover;
+    width: 100%;
+}
+
+.anniversary__post--title {
+    font-family: "リュウミン B-KL", "ヒラギノ明朝 Pro W3", "Hiragino Mincho Pro", "HiraMinProN-W3", "游明朝", "Yu Mincho", "游明朝体", "YuMincho", "HGS明朝E", "ＭＳ Ｐ明朝", "MS PMincho", serif;
+    font-size: 1.4rem;
+    font-weight: bold;
+    line-height: 1.7em;
+    margin-top: 16px;
+}
+
+.anniversary__post--more {
+    margin-top: 16px;
+}
+
+@media screen and (max-width: 767px) {
+    .infomartion {
+        margin-top: 32px;
+    }
+
+    .anniversary__post {
+        margin: 32px 0 0;
+    }
+
+    .anniversary__post .slick-slide {
+        padding: 0 40px;
+    }
+
+    .anniversary__post .slick-next::after,
+    .anniversary__post .slick-prev::after {
+        width: 16px;
+        height: 16px;
+    }
+
+    .anniversary__post .slick-next {
+        right: 0;
+    }
+
+    .anniversary__post .slick-next::after {
+        right: 4px;
+        transform: rotate(45deg);
+    }
+
+    .anniversary__post .slick-prev {
+        left: 0;
+    }
+
+    .anniversary__post .slick-prev::after {
+        left: 4px;
+        transform: rotate(-135deg);
+    }
+
+    .anniversary__post--title {
+        font-size: 1.4rem;
+        margin-top: 16px;
+    }
+}

@@ -1,0 +1,270 @@
+@charset "UTF-8";
+
+/* ===========================================================
+
+取扱店舗
+
+=========================================================== */
+
+
+/*------------------------------------------------------------
+	タブ切り替え
+------------------------------------------------------------*/
+.tab{
+	overflow:hidden;
+}
+.hide {
+	display: none;
+}
+
+/* ショップカテゴリ
+-------------------------------------------------- */
+.shoplist .shopcat{
+	display: -webkit-box;
+	display: -webkit-flex;
+	display: flex;
+	-webkit-flex-wrap: wrap;
+	flex-wrap: wrap;
+	justify-content: center;
+	margin: 50px 0 60px;
+}
+.shoplist .shopcat > li{
+	position: relative;
+	display: inline-block;
+	margin: 0 20px;
+	padding: 0 0 5px;
+	text-align: center;
+	font-size: 1.6rem;
+}
+.shoplist .shopcat > li::before{
+	content: "";
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	width: 100%;
+	height: 1px;
+	background: #7a88a9;
+	-webkit-transform: scale(0, 1);
+	transform: scale(0, 1);
+	-webkit-transform-origin: right top;
+	transform-origin: right top;
+	transition: transform .3s;
+}
+.shoplist .shopcat > li:hover, .shoplist .shopcat > li.active{
+	color: #7a88a9;
+	cursor: pointer;
+}
+.shoplist .shopcat > li:hover::before, .shoplist .shopcat > li.active::before,.shoplist .shopcat .select::before{
+	-webkit-transform: scale(1, 1);
+	transform: scale(1, 1);
+	-webkit-transform-origin: left top;
+	transform-origin: left top;
+}
+.shoplist .shopcat li.select{
+	color: #7a88a9;
+	cursor: default;
+}
+
+/* エリアリスト
+-------------------------------------------------- */
+.shoplist .arealist{
+	display: -webkit-box;
+	display: -webkit-flex;
+	display: flex;
+	-webkit-flex-wrap: wrap;
+	flex-wrap: wrap;
+	border-top: solid 1px #e4e4e4;
+	overflow: hidden;
+	position: relative;
+}
+.shoplist .arealist > li{
+	width: 50%;
+}
+.shoplist .arealist > li:last-child{
+	width: 100%;
+}
+.shoplist .arealist > li a,
+.shoplist .arealist > li .off{
+	display: block;
+	position: relative;
+	padding: 15px 10px;
+	text-align: center;
+}
+.shoplist .arealist > li a:hover{
+	color: #7a88a9;
+	transition: .3s;
+}
+.shoplist .arealist > li a::before,
+.shoplist .arealist > li .off:before{
+	content: "";
+	position: absolute;
+	right: -1px;
+	top: 0;
+	width: 100%;
+	height: 100%;
+	border-bottom: solid 1px #e4e4e4;
+	border-right: solid 1px #e4e4e4;
+}
+.shoplist .arealist > li .off{
+	color: #bebebe;
+}
+
+/* ショップリスト
+-------------------------------------------------- */
+.shoplist .areabox{
+	font-size: 1.3rem;
+	/*margin-top: -30px;
+	padding-top: 30px;*/
+}
+.shoplist .areabox > .ttl{
+	margin-top: 30px;
+}
+.shoplist .shoptbl{
+	margin: 0 0 15px;
+}
+.shoplist .shoptbl th,
+.shoplist .shoptbl td{
+	padding: 10px 5px;
+	border-top: 1px solid #e4e4e4;
+	border-bottom: 1px solid #e4e4e4;
+	vertical-align: top;
+}
+.shoplist .shoptbl th{
+	font-family: "リュウミン B-KL", "ヒラギノ明朝 Pro W3" , "Hiragino Mincho Pro" , "HiraMinProN-W3" , "游明朝" , "Yu Mincho" , "游明朝体" , "YuMincho" , "HGS明朝E" , "ＭＳ Ｐ明朝" , "MS PMincho" , serif;
+	font-weight: bold;
+}
+.shoplist .shoptbl--pref{
+	width: 20%;
+}
+.shoplist .shoptbl--name{
+	width: 35%;
+	font-family: "リュウミン B-KL", "ヒラギノ明朝 Pro W3" , "Hiragino Mincho Pro" , "HiraMinProN-W3" , "游明朝" , "Yu Mincho" , "游明朝体" , "YuMincho" , "HGS明朝E" , "ＭＳ Ｐ明朝" , "MS PMincho" , serif;
+	font-weight: bold;
+}
+.shoplist .shoptbl--name a{
+/*	position: relative;
+	display: inline-block;*/
+	color: #7a88a9;
+	text-decoration: underline;
+}
+.shoplist .shoptbl--name a:hover{
+	color: #000;
+	text-decoration: none;
+}
+/*.shoplist .shoptbl--name a::before{
+	content: "";
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	width: 100%;
+	height: 1px;
+	background: #7a88a9;
+	-webkit-transform-origin: right top;
+	transform-origin: right top;
+}
+.shoplist .shoptbl--name a:hover::before{
+	-webkit-transform: scale(0, 1);
+	transform: scale(0, 1);
+	transition: transform .3s;
+}*/
+.shoplist .shoptbl--info{
+	width: 45%;
+}
+.shoplist .shoptbl--info .en{
+	display: inline-block;
+	margin: 0 10px 0 0;
+	font-size: 1rem;
+}
+.shoplist .shoptbl--map{
+	display: none;
+}
+.shoplist .shoptbl--map a{
+	color: #7a88a9;
+	font-size: 1.2rem;
+}
+.shoplist .shoptbl--map a i{
+	margin-right: 5px;
+	display: inline-block;
+	transform: translateY(2px);
+	font-size: 1.3rem;
+}
+
+/* レスポンシブ
+-------------------------------------------------- */
+@media screen and (min-width: 768px) {
+	.shoplist .shopcat{
+		margin: 50px 0 60px;
+	}
+	.shoplist .shopcat > li{
+		margin: 0 3.125vw;
+		padding: 0 0 15px;
+	}
+	.shoplist .areabox{
+		margin-top: 0;
+		padding-top: 0;
+	}
+	.shoplist .areabox > .ttl{
+		margin-top: 40px;
+	}
+	.shoplist .arealist > li{
+		width: 25%;
+	}
+	.shoplist .arealist > li:last-child{
+		width: 50%;
+	}
+}
+/* ----- media END ----- */
+@media screen and (min-width: 992px) {
+	.shoplist .shopcat{
+		margin: 110px 0 120px;
+	}
+	.shoplist .shopcat > li{
+		margin: 0 45px;
+	}
+	.shoplist .shopcat > li{
+		padding: 0 0 15px;
+		font-size: 2rem;
+	}
+	.shoplist .arealist{
+		font-size: 1.8rem;
+	}
+	.shoplist .arealist > li,
+	.shoplist .arealist > li:last-child{
+		width: 14.2857%;
+	}
+	.shoplist .areabox{
+		font-size: 1.6rem;
+	}
+	.shoplist .shoptbl{
+		margin: 30px 0 0;
+	}
+	.shoplist .shoptbl th,
+	.shoplist .shoptbl td{
+		padding: 20px 15px;
+	}
+	.shoplist .shoptbl--pref{
+		width: 13%;
+	}
+	.shoplist .shoptbl--name{
+		width: 32%;
+	}
+	.shoplist .shoptbl--info{
+		width: 43%;
+	}
+	.shoplist .shoptbl--map{
+		display: table-cell;
+		width: 12%;
+	}
+}
+/* ----- media END ----- */
+@media screen and (min-width: 1200px) {
+	.shoplist .arealist{
+		max-width: 1200px;
+		margin: 0 auto;
+		border-right: 1px solid #e4e4e4;
+		border-left: 1px solid #e4e4e4;
+	}
+}
+/* ----- media END ----- */
+@media screen and (min-width: 1392px) {
+}

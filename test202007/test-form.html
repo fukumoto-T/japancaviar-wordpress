@@ -1,0 +1,37 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>無題ドキュメント</title>
+<META HTTP-EQUIV="Content-type" CONTENT="text/html; charset=UTF-8">
+<script src="https://www.google.com/recaptcha/api.js"></script>
+<script>
+ function timestamp() { var response = document.getElementById("g-recaptcha-response"); if (response == null || response.value.trim() == "") {var elems = JSON.parse(document.getElementsByName("captcha_settings")[0].value);elems["ts"] = JSON.stringify(new Date().getTime());document.getElementsByName("captcha_settings")[0].value = JSON.stringify(elems); } } setInterval(timestamp, 500); 
+</script>
+</head>
+
+<body>
+    
+<form action="https://webto.salesforce.com/servlet/servlet.WebToCase?encoding=UTF-8" method="POST">
+
+<input type=hidden name='captcha_settings' value='{"keyname":"Case_Detail_Mail","fallback":"true","orgId":"00D280000011TmY","ts":""}'>
+<input type=hidden name="orgid" value="00D280000011TmY">
+<input type=hidden name="retURL" value="https://www.japancaviar.jp/inquiry/thanks/">
+
+
+<label for="name">お名前</label><input  id="name" maxlength="80" name="name" size="20" type="text" /><br>
+
+<label for="email">メールアドレス</label><input  id="email" maxlength="80" name="email" size="20" type="text" /><br>
+
+<label for="phone">電話番号</label><input  id="phone" maxlength="40" name="phone" size="20" type="text" /><br>
+
+<label for="subject">件名</label><input  id="subject" maxlength="80" name="subject" size="20" type="text" /><br>
+
+<label for="description">お問い合わせ内容</label><textarea name="description"></textarea><br>
+
+<input type="submit" name="submit">
+
+</form>
+
+</body>
+</html>

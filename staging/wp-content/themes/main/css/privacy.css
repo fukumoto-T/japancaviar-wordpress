@@ -1,0 +1,104 @@
+@charset "UTF-8";
+
+/* ===========================================================
+
+プライバシーポリシー
+
+=========================================================== */
+.privacy {
+	letter-spacing: 1.7px;
+}
+.privacy .privacy__item {
+	margin-bottom: 45px;
+}
+
+/* 連番リスト
+---------------------------------------- */
+.privacy .privacy__sequence_list {
+	padding-left: 20px;
+	padding-top: 20px;
+}
+.privacy .privacy__sequence_list li {
+	counter-increment: number;
+    line-height: 2.2;
+    position: relative;
+    padding-left: 30px;
+}
+.privacy .privacy__sequence_list li:before {
+	content: counter(number) ".";
+    margin-right: 18px;
+    position: absolute;
+    left: 0;
+}
+
+@media screen and (min-width: 768px) {
+	.privacy .privacy__sequence_list {
+		padding-left: 40px;
+		padding-top: 20px;
+	}
+} /* ----- media END ----- */
+
+
+/* 署名
+---------------------------------------- */
+.privacy__signature {
+	border:1px solid #edeff4;
+	padding: 20px 30px;
+	display: inline-block;
+}
+
+@media screen and (min-width: 768px) {
+	.privacy__signature {
+		padding: 20px 60px;
+	}
+}
+
+
+
+
+
+/*------------------------------------------------------------
+	中見出し（セクション名を入れる）
+------------------------------------------------------------*/
+.template {}
+
+/* 小見出し
+---------------------------------------- */
+
+/* 小分け */
+
+
+@media screen and (min-width: 768px) {
+} /* ----- media END ----- */
+
+@media screen and (min-width: 992px) {
+} /* ----- media END ----- */
+
+@media screen and (min-width: 1200px) {
+} /* ----- media END ----- */
+
+@media screen and (min-width: 1392px) {
+} /* ----- media END ----- */
+
+
+/*------------------------------------------------------------
+	中見出し（セクション名を入れる）
+------------------------------------------------------------*/
+.template {}
+
+/* 小見出し
+---------------------------------------- */
+
+/* 小分け */
+
+@media screen and (min-width: 768px) {
+} /* ----- media END ----- */
+
+@media screen and (min-width: 992px) {
+} /* ----- media END ----- */
+
+@media screen and (min-width: 1200px) {
+} /* ----- media END ----- */
+
+@media screen and (min-width: 1392px) {
+} /* ----- media END ----- */

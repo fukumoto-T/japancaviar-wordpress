@@ -1,0 +1,517 @@
+@charset "UTF-8";
+
+/* ===========================================================
+
+お知らせ
+
+=========================================================== */
+
+/*------------------------------------------------------------
+	一覧・詳細ページ共通
+------------------------------------------------------------*/
+
+/* 小見出し
+---------------------------------------- */
+
+/* 小分け */
+
+
+@media screen and (min-width: 768px) {
+} /* ----- media END ----- */
+
+@media screen and (min-width: 992px) {
+} /* ----- media END ----- */
+
+@media screen and (min-width: 1200px) {
+} /* ----- media END ----- */
+
+@media screen and (min-width: 1392px) {
+} /* ----- media END ----- */
+
+
+/*------------------------------------------------------------
+	一覧ページ
+------------------------------------------------------------*/
+.news_list {
+}
+.news_list > li {
+	position: relative;
+}
+.news_list > li:nth-child(1)::before,
+.news_list > li:nth-child(2)::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 1px;
+	background: #e4e4e4;
+}
+.news_list > li:nth-child(2)::before {
+	content: none;
+}
+.news_list > li a {
+  display: block;
+  padding: 20px 0;
+  border-bottom: solid 1px #e4e4e4;
+}
+.news_list__inner {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+}
+.news_list__box_thum,
+.news_list__box_txt {
+  display: table-cell;
+  vertical-align: middle;
+}
+.news_list__box_thum {
+  width: 110px;
+  padding: 0 20px 0 0;
+}
+.news_list__date {
+  display: block;
+  margin: 0 0 10px;
+  font-size: 1.1rem;
+}
+.news_list__ttl {
+  font-size: 1.4rem;
+  font-family: "リュウミン B-KL", "ヒラギノ明朝 Pro W3" , "Hiragino Mincho Pro" , "HiraMinProN-W3" , "游明朝" , "Yu Mincho" , "游明朝体" , "YuMincho" , "HGS明朝E" , "ＭＳ Ｐ明朝" , "MS PMincho" , serif;
+  font-weight: bold;
+}
+
+@media screen and (min-width: 768px) {
+	.news_list {
+		position: relative;
+	}
+	.news_list > li {
+	}
+	.news_list > li a {
+		position: relative;
+		padding: 20px;
+	}
+	.news_list > li a::before {
+		content: "";
+		position: absolute;
+		bottom: -1px;
+		left: 0;
+		width: 100%;
+		height: 1px;
+		background: #7a88a9;
+		-webkit-transform: scale(0, 1);
+		transform: scale(0, 1);
+		-webkit-transform-origin: right top;
+		transform-origin: right top;
+		transition: transform .7s ease-in-out;
+	}
+	.news_list__box_thum {
+		width: 120px;
+	}
+	.news_list__box_thum span {
+		display: block;
+		overflow: hidden;
+	}
+	.news_list__box_thum span img {
+		-webkit-transform: scale(1);
+		transform: scale(1);
+	}
+	.news_list__ttl {
+		margin: 0 0 10px;
+	}
+
+	/* hover */
+	.news_list > li a:hover {
+		color: #7a88a9;
+	}
+	.news_list > li a:hover::before {
+		-webkit-transform: scale(1, 1);
+		transform: scale(1, 1);
+		-webkit-transform-origin: left top;
+		transform-origin: left top;
+	}
+	.news_list > li a:hover .news_list__box_thum span img {
+		-webkit-transform: scale(1.1);
+		transform: scale(1.1);
+	}
+} /* ----- media END ----- */
+
+@media screen and (min-width: 992px) {
+	.news_list {
+		position: relative;
+		display: -webkit-box;
+		display: -webkit-flex;
+		display: flex;
+		-webkit-flex-wrap: wrap;
+		flex-wrap: wrap;
+		justify-content: space-between;
+	}
+	.news_list > li {
+		width: -webkit-calc(50% - 3.125vw);
+		width: calc(50% - 3.125vw);
+	}
+	.news_list > li:nth-child(2)::before {
+		content: "";
+	}
+	.news_list__date {
+		font-size: 1.2rem;
+	}
+	.news_list__ttl {
+		font-size: 1.6rem;
+	}
+	.news_list__txt {
+		font-size: 1.4rem;
+	}
+} /* ----- media END ----- */
+
+@media screen and (min-width: 1200px) {
+	.news_list > li a {
+		padding: 30px;
+	}
+	.news_list__box_thum {
+		width: 150px;
+		padding: 0 30px 0 0;
+	}
+} /* ----- media END ----- */
+
+@media screen and (min-width: 1392px) {
+} /* ----- media END ----- */
+
+
+/*------------------------------------------------------------
+	詳細ページ
+------------------------------------------------------------*/
+.post_meta {
+	margin: 0 0 30px;
+}
+.post_meta .news__date {
+	display: block;
+	margin: 0 0 15px;
+}
+.post_meta .news__ttl {
+	margin: 0 0 15px;
+	padding: 0 0 15px;
+	border-bottom: solid 1px #e4e4e4;
+	font-size: 2.0rem;
+}
+.post_content {
+	margin: 0 0 60px;
+}
+.post_content p {
+	line-height: 2.2;
+	margin-bottom: 1.5em;
+}
+.post_content .ttl_primary {
+	text-align: left;
+}
+.post_content .wraparound_box__img {
+	text-align: center;
+}
+.post_content .box_01 > p:last-child {
+	margin-bottom: 0;
+}
+
+/* ページ上部
+---------------------------------------- */
+.post_meta {}
+.post_meta .prev_next {
+	display: -webkit-box;
+	display: -webkit-flex;
+	display: flex;
+	justify-content: space-between;
+}
+.post_meta .prev_next li {}
+.post_meta .prev_next li a {
+	position: relative;
+	display: inline-block;
+	color: #7a88a9;
+	font-size: 1.1rem;
+	vertical-align: middle;
+}
+.post_meta .prev_next li a::before,
+.post_meta .prev_next li a::after {
+	content: "";
+	position: absolute;
+	top: 50%;
+	background: #7a88a9;
+	height: 1px;
+}
+.post_meta .prev_next--prev a::before,
+.post_meta .prev_next--next a::before {
+	width: 12px;
+}
+.post_meta .prev_next--prev a::after,
+.post_meta .prev_next--next a::after {
+	width: 6px;
+}
+.post_meta .prev_next--prev a {
+	padding-left: 20px;
+}
+.post_meta .prev_next--prev a::before {
+	left: 0;
+}
+.post_meta .prev_next--prev a::after {
+	left: 1px;
+	-webkit-transform: rotate(-45deg);
+	transform: rotate(-45deg);
+	transform-origin: left center;
+}
+.post_meta .prev_next--next a {
+	padding-right: 20px;
+}
+.post_meta .prev_next--next a::before {
+	right: 0;
+}
+.post_meta .prev_next--next a::after {
+	right: -5px;
+	-webkit-transform: rotate(225deg);
+	transform: rotate(225deg);
+	transform-origin: left center;
+}
+
+/* ページ下部
+---------------------------------------- */
+.post_footer {}
+.post_footer .prev_next {
+	border: solid 1px #e4e4e4;
+}
+.post_footer .prev_next__item {
+	display: -webkit-box;
+	display: -webkit-flex;
+	display: flex;
+	-webkit-flex-wrap: wrap;
+	flex-wrap: wrap;
+	/*justify-content: space-between;*/
+}
+.post_footer .prev_next__item li a {
+	display: -webkit-box;
+	display: -webkit-flex;
+	display: flex;
+	align-items: center;
+}
+.post_footer .prev_next__item li {
+	padding: 10px;
+}
+.post_footer .prev_next__item .home_box {
+	width: 50px;
+	border-right: solid 1px #e4e4e4;
+	border-left: solid 1px #e4e4e4;
+}
+.post_footer .prev_next__item .home_box a {
+	justify-content: center;
+}
+.post_footer .prev_next__item .home_box span {
+	display: none;
+}
+.post_footer .prev_next__item .prev_box,
+.post_footer .prev_next__item .next_box {
+	width: -webkit-calc(50% - 25px);
+	width: calc(50% - 25px);
+	font-size: 1.3rem;
+}
+.post_footer .prev_next__thum {
+	width: 50px;
+}
+.post_footer .prev_next__txt {
+	width: -webkit-calc(100% - 50px);
+	width: calc(100% - 50px);
+}
+.post_footer .prev_box .prev_next__txt {
+	padding-left: 10px;
+}
+.post_footer .next_box .prev_next__txt {
+	padding-right: 10px;
+	text-align: right;
+}
+
+@media screen and (max-width: 374px) {
+	.post_footer .prev_next__item li {
+		padding: 0;
+	}
+	.post_footer .prev_next__item .home_box {
+		width: 40px;
+	}
+	.post_footer .prev_next__item .prev_box,
+	.post_footer .prev_next__item .next_box {
+		width: -webkit-calc(50% - 20px);
+		width: calc(50% - 20px);
+		font-size: 1.2rem;
+	}
+} /* ----- media END ----- */
+
+@media screen and (min-width: 768px) {
+	.post_content .wraparound_box {
+		overflow: hidden;
+	}
+	.post_content .wraparound_box__img {
+		float: left;
+		width: 50%;
+		padding: 0 30px 0 0;
+	}
+
+	/* ページ上部
+	---------------------------------------- */
+	.post_meta {}
+	.post_meta .prev_next {
+	}
+	.post_meta .prev_next li {}
+	.post_meta .prev_next li a {
+		font-size: 1.2rem;
+	}
+	.post_meta .prev_next li a::before,
+	.post_meta .prev_next li a::after {
+	}
+	.post_meta .prev_next--prev a::before,
+	.post_meta .prev_next--next a::before {
+		width: 18px;
+	}
+	.post_meta .prev_next--prev a {
+		padding-left: 30px;
+	}
+	.post_meta .prev_next--next a {
+		padding-right: 30px;
+	}
+	/* hover */
+	.post_meta .prev_next li a:hover::before {
+		width: 28px;
+	}
+	.post_meta .prev_next--prev a:hover {
+		padding-left: 40px;
+	}
+	.post_meta .prev_next--prev a::before {
+	}
+	.post_meta .prev_next--prev a::after {
+	}
+	.post_meta .prev_next--next a:hover {
+		padding-right: 40px;
+	}
+
+	/* ページ下部
+	---------------------------------------- */
+	.post_footer .prev_next {
+	}
+	.post_footer .prev_next__item {
+	}
+	.post_footer .prev_next__item li {
+		padding: 15px;
+	}
+	.post_footer .prev_next__item li a {
+		position: relative;
+	}
+	.post_footer .prev_next__item .home_box {
+		width: 90px;
+	}
+	.post_footer .prev_next__item .home_box a {
+	}
+	.post_footer .prev_next__item .home_box span {
+	}
+	.post_footer .prev_next__item .prev_box,
+	.post_footer .prev_next__item .next_box {
+		width: -webkit-calc(50% - 45px);
+		width: calc(50% - 45px);
+		font-size: 1.4rem;
+	}
+	.post_footer .prev_next__item .prev_box {
+		padding-left: 40px;
+	}
+	.post_footer .prev_next__item .next_box {
+		padding-right: 40px;
+	}
+	.post_footer .prev_next__item .prev_box a::before,
+	.post_footer .prev_next__item .next_box a::before {
+		content: "";
+		position: absolute;
+		top: 50%;
+		width: 8px;
+		height: 8px;
+		border-style: solid;
+		border-color: #000;
+	}
+	.post_footer .prev_next__item .prev_box a::before {
+		left: -22px;
+		border-width: 0 0 1px 1px;
+		-webkit-transform: translateY(-50%) rotate(45deg);
+		transform: translateY(-50%) rotate(45deg);
+	}
+	.post_footer .prev_next__item .next_box a::before {
+		right: -22px;
+		border-width: 0 1px 1px 0;
+		-webkit-transform: translateY(-50%) rotate(-45deg);
+		transform: translateY(-50%) rotate(-45deg);
+	}
+	.post_footer .prev_next__thum {
+		width: 60px;
+		overflow: hidden;
+	}
+	.post_footer .prev_next__thum img {
+		-webkit-transform: scale(1);
+		transform: scale(1);
+	}
+	.post_footer .prev_next__txt {
+		width: -webkit-calc(100% - 60px);
+		width: calc(100% - 60px);
+	}
+	.post_footer .prev_box .prev_next__txt {
+		padding-left: 15px;
+	}
+	.post_footer .next_box .prev_next__txt {
+		padding-right: 15px;
+	}
+	/* hover */
+	.post_footer .prev_next__item li a:hover {
+		color: #7a88a9;
+	}
+	.post_footer .prev_next__item li a:hover::before {
+		border-color: #7a88a9;
+	}
+	.post_footer .prev_next__item li a:hover .prev_next__thum img {
+		-webkit-transform: scale(1.1);
+		transform: scale(1.1);
+	}
+} /* ----- media END ----- */
+
+@media screen and (min-width: 992px) {
+	.post_content {
+	}
+
+	/* ページ上部
+	---------------------------------------- */
+	.post_meta .news__date {}
+	.post_meta .news__ttl {
+		margin: 0 0 20px;
+		font-size: 3.0rem;
+	}
+
+	/* ページ下部
+	---------------------------------------- */
+	.post_footer .prev_next {
+	}
+	.post_footer .prev_next__item {
+	}
+	.post_footer .prev_next__item li a {
+	}
+	.post_footer .prev_next__item li {
+	}
+	.post_footer .prev_next__item .home_box {
+	}
+	.post_footer .prev_next__item .home_box a {
+	}
+	.post_footer .prev_next__item .home_box span {
+	}
+	.post_footer .prev_next__item .prev_box,
+	.post_footer .prev_next__item .next_box {
+	}
+	.post_footer .prev_next__thum {
+	}
+	.post_footer .prev_next__txt {
+	}
+	.post_footer .prev_box .prev_next__txt {
+	}
+	.post_footer .next_box .prev_next__txt {
+	}
+} /* ----- media END ----- */
+
+@media screen and (min-width: 1200px) {
+} /* ----- media END ----- */
+
+@media screen and (min-width: 1392px) {
+} /* ----- media END ----- */

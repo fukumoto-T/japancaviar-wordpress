@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mobile Wireframe - Top Page v5</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Kaku Gothic ProN', sans-serif;
+  background: #e0e0e0;
+  padding: 24px;
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+/* Phone */
+.phone { width: 375px; background: #fff; border: 1px solid #ccc; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+
+/* Section annotation */
+.ann {
+  display: flex; align-items: center; gap: 6px;
+  padding: 5px 16px; background: #eee; font-size: 10px; font-weight: 600;
+  color: #666; letter-spacing: 0.5px; border-top: 1px solid #ddd;
+}
+.ann .badge { font-size: 8px; background: #666; color: #fff; padding: 1px 5px; border-radius: 3px; }
+.ann .badge-v5 { font-size: 8px; background: #333; color: #fff; padding: 1px 5px; border-radius: 3px; }
+
+/* Section title */
+.sec-title { padding: 18px 16px 10px; font-size: 16px; font-weight: 600; color: #1a1a1a; }
+.sec-title small { display: block; font-size: 12px; font-weight: 400; color: #999; letter-spacing: 0.5px; margin-top: 2px; }
+.sec-sub { padding: 0 16px 10px; font-size: 11px; color: #888; line-height: 1.5; }
+
+/* Placeholder box */
+.ph {
+  background: #f0f0f0; border: 1px dashed #ccc; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  color: #999; font-size: 10px; text-align: center; line-height: 1.4;
+}
+
+/* Horizontal scroll */
+.hs {
+  display: flex; gap: 10px; overflow-x: auto; padding: 0 16px 14px;
+  scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+}
+.hs::-webkit-scrollbar { display: none; }
+.hs > * { scroll-snap-align: start; flex-shrink: 0; }
+
+/* Dots indicator */
+.dots { display: flex; justify-content: center; gap: 6px; padding: 8px 0; }
+.dot { width: 6px; height: 6px; border-radius: 50%; background: #ddd; }
+.dot.active { background: #666; }
+
+/* Tabs */
+.tabs { display: flex; gap: 0; padding: 0 20px; margin-bottom: 10px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { font-size: 14px; padding: 6px 12px; white-space: nowrap; color: #999; border-bottom: 2px solid transparent; flex-shrink: 0; }
+.tab.active { color: #1a1a1a; font-weight: 600; border-bottom-color: #1a1a1a; }
+
+/* Slideshow frame */
+.slideshow {
+  position: relative; margin: 0 16px 4px; border: 1px solid #ccc; border-radius: 8px; overflow: hidden;
+}
+.slideshow .slides {
+  display: flex; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+}
+.slideshow .slides::-webkit-scrollbar { display: none; }
+.slideshow .slide {
+  min-width: 100%; scroll-snap-align: start; display: flex; flex-direction: column;
+}
+.slide-counter {
+  position: absolute; top: 8px; right: 8px; background: rgba(0,0,0,0.5); color: #fff;
+  font-size: 9px; padding: 2px 8px; border-radius: 10px;
+}
+
+/* Notes panel */
+.notes { width: 420px; font-size: 12px; color: #444; line-height: 1.75; }
+.notes h2 { font-size: 16px; color: #1a1a1a; margin-bottom: 4px; padding-bottom: 6px; border-bottom: 2px solid #999; }
+.notes h3 { font-size: 13px; color: #555; margin: 18px 0 6px; }
+.note-box { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 14px; margin-bottom: 12px; }
+.note-box .label { font-size: 10px; font-weight: 600; color: #666; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 5px; }
+.note-box ul { padding-left: 16px; margin: 4px 0; }
+.note-box li { margin-bottom: 3px; }
+.d-badge { display: inline-block; background: #eee; color: #555; font-size: 9px; font-weight: 600; padding: 1px 6px; border-radius: 3px; margin-left: 2px; }
+.v5-badge { display: inline-block; background: #333; color: #fff; font-size: 9px; font-weight: 600; padding: 1px 6px; border-radius: 3px; margin-left: 2px; }
+</style>
+</head>
+<body>
+
+<!-- ============================= -->
+<!-- PHONE WIREFRAME               -->
+<!-- ============================= -->
+<div class="phone">
+
+  <!-- HEADER -->
+  <div style="padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee;">
+    <div style="width: 22px; height: 16px; display: flex; flex-direction: column; justify-content: space-between;">
+      <span style="height: 2px; background: #1a1a1a; display: block;"></span>
+      <span style="height: 2px; background: #1a1a1a; display: block;"></span>
+      <span style="height: 2px; background: #1a1a1a; display: block;"></span>
+    </div>
+    <!-- <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.5px;">宮崎キャビア1983</div> -->
+    <div><img src="./logo.svg" alt="ロゴ" style="width:68px; height:auto; display:block;"></div>
+    <div style="display: flex; gap: 14px; font-size: 11px; color: #666;">🔍 🛒</div>
+  </div>
+
+  <!-- ===== HERO (v5: スライドショー化) ===== -->
+  <div class="slideshow" style="margin-top: 8px;">
+    <div class="slides">
+      <div class="slide">
+        <div class="ph" style="height: 200px; border: none; border-radius: 0;">
+          <div>
+
+            <div style="font-size: 20px; font-weight: 500; color: #666;">世界が認めた、宮崎の一粒</div>
+            <div style="font-size: 14px; color: #bbb; margin-top: 4px;">G7サミット採用 / ANA・JALファーストクラス</div>
+            <div style="margin-top: 10px; font-size: 14px; color: #888; border: 1px solid #ccc; display: inline-block; padding: 4px 14px; border-radius: 3px;">キャビアを選ぶ →</div>
+          </div>
+        </div>
+      </div>
+      <div class="slide">
+        <div class="ph" style="height: 200px; border: none; border-radius: 0;">
+          <div>
+            <div style="font-size: 9px; color: #999; letter-spacing: 2px; margin-bottom: 6px;">SLIDE 2 / 食べ比べ</div>
+            <div style="font-size: 15px; font-weight: 500; color: #666;">3つのグレードを食べ比べ</div>
+            <div style="font-size: 10px; color: #bbb; margin-top: 4px;">はじめての方にもおすすめ</div>
+            <div style="margin-top: 10px; font-size: 10px; color: #888; border: 1px solid #ccc; display: inline-block; padding: 4px 14px; border-radius: 3px;">食べ比べセットを見る →</div>
+          </div>
+        </div>
+      </div>
+      <div class="slide">
+        <div class="ph" style="height: 200px; border: none; border-radius: 0;">
+          <div>
+            <div style="font-size: 9px; color: #999; letter-spacing: 2px; margin-bottom: 6px;">SLIDE 3 / ペアリング</div>
+            <div style="font-size: 15px; font-weight: 500; color: #666;">キャビアと日本酒の出会い</div>
+            <div style="font-size: 10px; color: #bbb; margin-top: 4px;">IWA 5 × プレミアムキャビア</div>
+            <div style="margin-top: 10px; font-size: 10px; color: #888; border: 1px solid #ccc; display: inline-block; padding: 4px 14px; border-radius: 3px;">ペアリングセットを見る →</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-counter">1 / 3</div>
+  </div>
+  <div class="dots" style="padding-bottom: 12px;">
+    <div class="dot active"></div><div class="dot"></div><div class="dot"></div>
+  </div>
+
+  <!-- ===== A: 季節イベント (v5: スライドショー化) ===== -->
+  <div class="slideshow" style="margin-top: 8px;">
+    <div class="slides">
+      <div class="slide">
+        <div style="display: flex; gap: 12px; align-items: center; padding: 14px;">
+          <div class="ph" style="width: 72px; height: 72px; flex-shrink: 0;">商品画像</div>
+          <div>
+            <div style="font-size: 9px; color: #999; font-weight: 600; letter-spacing: 1px;">FATHER'S DAY 2026</div>
+            <div style="font-size: 13px; font-weight: 600; color: #1a1a1a; margin: 3px 0;">キャビア × IWA 5</div>
+            <div style="font-size: 10px; color: #888;">父の日限定ギフトセット</div>
+            <div style="font-size: 10px; color: #666; margin-top: 4px;">詳しく見る →</div>
+          </div>
+        </div>
+      </div>
+      <div class="slide">
+        <div style="display: flex; gap: 12px; align-items: center; padding: 14px;">
+          <div class="ph" style="width: 72px; height: 72px; flex-shrink: 0;">商品画像</div>
+          <div>
+            <div style="font-size: 9px; color: #999; font-weight: 600; letter-spacing: 1px;">土用の丑の日 2026</div>
+            <div style="font-size: 13px; font-weight: 600; color: #1a1a1a; margin: 3px 0;">キャビア × 鰻楽うなぎ</div>
+            <div style="font-size: 10px; color: #888;">キャビアとうなぎの贅沢セット</div>
+            <div style="font-size: 10px; color: #666; margin-top: 4px;">詳しく見る →</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-counter">1 / 2</div>
+  </div>
+  <div class="dots" style="padding-bottom: 4px;">
+    <div class="dot active"></div><div class="dot"></div>
+  </div>
+
+
+  <!-- ===== B: 目的別カードナビ ===== -->
+  <div style="padding: 12px 16px;">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+      <div style="border: 1px solid #ddd; border-radius: 8px; padding: 12px 10px; text-align: center;">
+        <div style="font-size: 14px; font-weight: 600; color: #1a1a1a;">はじめての方</div>
+        <div style="font-size: 12px; color: #999; margin-top: 2px;">迷ったらここから</div>
+      </div>
+      <div style="border: 1px solid #ddd; border-radius: 8px; padding: 12px 10px; text-align: center;">
+        <div style="font-size: 14px; font-weight: 600; color: #1a1a1a;">ギフトを贈る</div>
+        <div style="font-size: 12px; color: #999; margin-top: 2px;">のし・カード対応</div>
+      </div>
+      <div style="border: 1px solid #ddd; border-radius: 8px; padding: 12px 10px; text-align: center;">
+        <div style="font-size: 14px; font-weight: 600; color: #1a1a1a;">自分へのご褒美</div>
+        <div style="font-size: 12px; color: #999; margin-top: 2px;">ちょっと贅沢に</div>
+      </div>
+      <div style="border: 1px solid #ddd; border-radius: 8px; padding: 12px 10px; text-align: center;">
+        <div style="font-size: 14px; font-weight: 600; color: #1a1a1a;">人気ランキング</div>
+        <div style="font-size: 12px; color: #999; margin-top: 2px;">売れ筋TOP10</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== C: キャビアコレクション ===== -->
+  <div class="sec-title">キャビアを選ぶ<small>SELECT YOUR CAVIAR</small></div>
+  <div class="hs">
+    <div style="width: 110px;">
+      <div class="ph" style="height: 110px;">定番</div>
+      <div style="font-size: 14px; font-weight: 600; margin-top: 5px;">スタンダード</div>
+      <div style="font-size: 12px; color: #999;">¥5,400〜</div>
+    </div>
+    <div style="width: 110px;">
+      <div class="ph" style="height: 110px;">上位</div>
+      <div style="font-size: 14px; font-weight: 600; margin-top: 5px;">ハイグレード</div>
+      <div style="font-size: 12px; color: #999;">¥10,800〜</div>
+    </div>
+    <div style="width: 110px;">
+      <div class="ph" style="height: 110px;">最高峰</div>
+      <div style="font-size: 14px; font-weight: 600; margin-top: 5px;">プレミアム</div>
+      <div style="font-size: 12px; color: #999;">¥16,200〜</div>
+    </div>
+    <div style="width: 110px;">
+      <div class="ph" style="height: 110px;">和風</div>
+      <div style="font-size: 14px; font-weight: 600; margin-top: 5px;">和フレーバー</div>
+      <div style="font-size: 12px; color: #999;">¥5,400〜</div>
+    </div>
+    <div style="width: 110px;">
+      <div class="ph" style="height: 110px;">セット</div>
+      <div style="font-size: 14px; font-weight: 600; margin-top: 5px;">食べ比べ</div>
+      <div style="font-size: 12px; color: #999;">¥10,800〜</div>
+    </div>
+  </div>
+
+  <!-- ===== D: おすすめ商品 ===== -->
+  <div class="sec-title">今月のおすすめ<small>FEATURED</small></div>
+  <div class="hs">
+    <div style="width: 140px;">
+      <div class="ph" style="height: 140px;">商品画像</div>
+      <div style="font-size: 14px; font-weight: 500; margin-top: 5px;">プレミアム 20g</div>
+      <div style="font-size: 13px; color: #666;">¥16,200</div>
+    </div>
+    <div style="width: 140px;">
+      <div class="ph" style="height: 140px;">商品画像</div>
+      <div style="font-size: 14px; font-weight: 500; margin-top: 5px;">ハイグレード 20g×2</div>
+      <div style="font-size: 12px; color: #666;">¥21,600</div>
+    </div>
+    <div style="width: 140px;">
+      <div class="ph" style="height: 140px;">商品画像</div>
+      <div style="font-size: 14px; font-weight: 500; margin-top: 5px;">食べ比べ 3種</div>
+      <div style="font-size: 12px; color: #666;">¥10,800</div>
+    </div>
+  </div>
+
+  <!-- ===== E: ペアリング提案 ===== -->
+  <!-- E-1: 食材 -->
+     <div class="sec-title">キャビアに合わせたい食材</div>
+  <div class="hs">
+    <div style="width: 130px;">
+      <div class="ph" style="height: 90px; position: relative;">
+        生胡椒
+        <div style="position: absolute; top: 4px; left: 4px; background: #999; color: #fff; font-size: 10px; padding: 1px 5px; border-radius: 2px;">同時購入 No.1</div>
+      </div>
+      <div style="font-size: 14px; font-weight: 500; margin-top: 5px;">熟成 生胡椒</div>
+      <div style="font-size: 12px; color: #999;">¥3,780</div>
+      <div style="font-size: 12px; color: #666; margin-top: 3px;">＋ セットで購入</div>
+    </div>
+    <div style="width: 130px;">
+      <div class="ph" style="height: 90px; position: relative;">
+        からすみ
+        <div style="position: absolute; top: 4px; left: 4px; background: #999; color: #fff; font-size: 10px; padding: 1px 5px; border-radius: 2px;">同時購入 No.2</div>
+      </div>
+      <div style="font-size: 14px; font-weight: 500; margin-top: 5px;">宮崎県産 本からすみ</div>
+      <div style="font-size: 12px; color: #999;">¥6,600</div>
+      <div style="font-size: 12px; color: #666; margin-top: 3px;">＋ セットで購入</div>
+    </div>
+    <div style="width: 130px;">
+      <div class="ph" style="height: 90px;">サーモン</div>
+      <div style="font-size: 14px; font-weight: 500; margin-top: 5px;">スモークサーモン</div>
+      <div style="font-size: 12px; color: #999;">¥5,346</div>
+      <div style="font-size: 12px; color: #666; margin-top: 3px;">＋ セットで購入</div>
+    </div>
+    <div style="width: 130px;">
+      <div class="ph" style="height: 90px;">たまご</div>
+      <div style="font-size: 14px; font-weight: 500; margin-top: 5px;">夢王（たまご）</div>
+      <div style="font-size: 12px; color: #999;">¥2,448</div>
+      <div style="font-size: 12px; color: #666; margin-top: 3px;">＋ セットで購入</div>
+    </div>
+  </div>
+
+  <!-- E-2: お酒 -->
+  <div class="sec-title">キャビアに合わせたいお酒</div>
+  <div class="hs">
+    <div style="width: 130px;">
+      <div class="ph" style="height: 90px;">IWA 5</div>
+      <div style="font-size: 14px; font-weight: 500; margin-top: 5px;">IWA 5 × キャビアセット</div>
+      <div style="font-size: 12px; color: #999;">¥27,000</div>
+        <div style="font-size: 12px; color: #666; margin-top: 3px;">＋ セットで購入</div>
+    </div>
+    <div style="width: 130px;">
+      <div class="ph" style="height: 90px;">満寿泉</div>
+      <div style="font-size: 14px; font-weight: 500; margin-top: 5px;">満寿泉 × キャビアセット</div>
+      <div style="font-size: 12px; color: #999;">¥16,200</div>
+        <div style="font-size: 12px; color: #666; margin-top: 3px;">＋ セットで購入</div>
+    </div>
+    <div style="width: 130px;">
+      <div class="ph" style="height: 90px;">ウォッカ</div>
+      <div style="font-size: 14px; font-weight: 500; margin-top: 5px;">J.CAVIAR VODKA</div>
+      <div style="font-size: 12px; color: #999;">¥2,289</div>
+        <div style="font-size: 12px; color: #666; margin-top: 3px;">＋ セットで購入</div>
+    </div>
+  </div>
+  <div style="padding: 2px 16px 14px; text-align: center;">
+    <div style="font-size: 14px; color: #1a1a1a; padding: 8px; border: 1px solid #ccc; border-radius: 5px;">合わせて楽しむ 一覧を見る →</div>
+  </div>
+
+  <!-- ===== F: 読みもの ===== -->
+  <div class="sec-title">読みもの<small>STORIES — キャビアのある暮らし</small></div>
+
+  <!-- F-1: 注目記事 -->
+  <div style="padding: 0 16px 10px;">
+    <div style="border: 1px solid #ddd; border-radius: 8px; overflow: hidden;">
+      <div class="ph" style="height: 140px; border-radius: 0; border: none;">注目記事 メインビジュアル</div>
+      <div style="padding: 12px;">
+        <div style="display: flex; gap: 4px; margin-bottom: 5px;">
+          <span style="font-size: 10px; padding: 1px 6px; border: 1px solid #ccc; border-radius: 2px; color: #666;">インタビュー</span>
+          <span style="font-size: 10px; padding: 1px 6px; border: 1px solid #ccc; border-radius: 2px; color: #666;">プロの視点</span>
+        </div>
+        <div style="font-size: 14px; font-weight: 600; color: #1a1a1a; line-height: 1.5;">宮崎キャビアができるまで——<br>養殖から熟成、30年の歩み</div>
+        <div style="font-size: 12px; color: #888; margin-top: 4px;">ジャパンキャビア 技術者が語る、世界品質の秘密。</div>
+        <div style="font-size: 12px; color: #666; margin-top: 6px;">記事を読む →</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- F-2: カテゴリタブ + 記事リスト -->
+  <div class="tabs">
+    <div class="tab active">すべて</div>
+    <div class="tab">キャビア</div>
+    <div class="tab">お酒</div>
+    <div class="tab">食材</div>
+    <div class="tab">レシピ</div>
+  </div>
+  <div class="hs">
+    <div style="width: 190px;">
+      <div class="ph" style="height: 100px; position: relative;">
+        記事画像
+        <div style="position: absolute; top: 4px; left: 4px; font-size: 10px; padding: 1px 5px; border: 1px solid #bbb; border-radius: 2px; background: #fff; color: #666;">ペアリング</div>
+      </div>
+      <div style="font-size: 14px; font-weight: 500; margin-top: 6px; line-height: 1.4;">IWA 5 醸造家が語る、日本酒×キャビアの可能性</div>
+      <div style="display: flex; align-items: center; gap: 6px; margin-top: 6px; padding-top: 6px; border-top: 1px solid #eee;">
+        <div class="ph" style="width: 24px; height: 24px; flex-shrink: 0; border-radius: 3px;"></div>
+        <div style="font-size: 12px; color: #666;">→ IWA 5 セットを見る</div>
+      </div>
+    </div>
+    <div style="width: 190px;">
+      <div class="ph" style="height: 100px; position: relative;">
+        記事画像
+        <div style="position: absolute; top: 4px; left: 4px; font-size: 10px; padding: 1px 5px; border: 1px solid #bbb; border-radius: 2px; background: #fff; color: #666;">レシピ</div>
+      </div>
+      <div style="font-size: 14px; font-weight: 500; margin-top: 6px; line-height: 1.4;">究極のキャビアTKG——<br>夢王たまごで極上の朝食</div>
+      <div style="display: flex; align-items: center; gap: 6px; margin-top: 6px; padding-top: 6px; border-top: 1px solid #eee;">
+        <div class="ph" style="width: 24px; height: 24px; flex-shrink: 0; border-radius: 3px;"></div>
+        <div style="font-size: 12px; color: #666;">→ 夢王たまごを見る</div>
+      </div>
+    </div>
+    <div style="width: 190px;">
+      <div class="ph" style="height: 100px; position: relative;">
+        記事画像
+        <div style="position: absolute; top: 4px; left: 4px; font-size: 8px; padding: 1px 5px; border: 1px solid #bbb; border-radius: 2px; background: #fff; color: #666;">インタビュー</div>
+      </div>
+      <div style="font-size: 11px; font-weight: 500; margin-top: 6px; line-height: 1.4;">宮崎マンゴー農家を訪ねて——太陽のタマゴの秘密</div>
+      <div style="display: flex; align-items: center; gap: 6px; margin-top: 6px; padding-top: 6px; border-top: 1px solid #eee;">
+        <div class="ph" style="width: 24px; height: 24px; flex-shrink: 0; border-radius: 3px;"></div>
+        <div style="font-size: 10px; color: #666;">→ マンゴーセットを見る</div>
+      </div>
+    </div>
+  </div>
+  <div style="padding: 2px 16px 14px; text-align: center;">
+    <div style="font-size: 14px; color: #1a1a1a; padding: 8px; border: 1px solid #ccc; border-radius: 5px;">読みもの 一覧を見る →</div>
+  </div>
+
+  <!-- ===== G: ブランドストーリー ===== -->
+  <div style="background: #f0f0f0; padding: 24px 20px; text-align: center;">
+    <div style="font-size: 9px; color: #999; letter-spacing: 3px; margin-bottom: 6px;">SINCE 1983</div>
+    <div style="font-size: 15px; font-weight: 500; color: #1a1a1a; line-height: 1.7;">1983年、宮崎の挑戦は始まった。<br>シロチョウザメと歩んだ30年。</div>
+    <div style="font-size: 12px; color: #888; margin-top: 10px;">ジャパンキャビア株式会社の物語</div>
+    <div style="margin-top: 12px; display: inline-block; font-size: 10px; color: #666; border: 1px solid #ccc; padding: 5px 16px; border-radius: 3px;">ブランドストーリーを読む →</div>
+  </div>
+
+  <!-- FOOTER -->
+  <div style="background: #f8f8f8; padding: 18px 16px;">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 12px; color: #666;">
+      <div>
+        <div style="font-weight: 600; color: #1a1a1a; margin-bottom: 4px;">お買い物ガイド</div>
+        <div style="line-height: 2;">ご利用案内<br>よくある質問<br>お問い合わせ</div>
+      </div>
+      <div>
+        <div style="font-weight: 600; color: #1a1a1a; margin-bottom: 4px;">ブランド</div>
+        <div style="line-height: 2;">こだわり<br>ブランドストーリー<br>会社概要</div>
+      </div>
+    </div>
+    <div style="margin-top: 14px; padding-top: 10px; border-top: 1px solid #eee; text-align: center; font-size: 12px; color: #ccc;">© Japan Caviar Inc.</div>
+  </div>
+</div>
+
+
+</body>
+</html>
+

@@ -1,0 +1,244 @@
+body {
+    color: #333;
+    font-size: 12px;
+    font-family: "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", MeiryoKe_PGothic, "メイリオ", Meiryo, Osaka, "ＭＳ Ｐゴシック", "MS PGothic",sans-serif;
+	line-height: 1.8;
+	background-color: #FFF;
+	text-align: center;
+}
+
+img {
+    border-width: 0;
+}
+
+#wrap {
+    width: 100%;
+    min-width: 320px;
+    min-height: 100%;
+    height: auto !important;
+    height: 100%;
+    margin: 0;
+    position: relative;
+}
+
+#container {
+    margin: 0;
+    transform: translate3d(0, 0, 0);
+    display: block;
+    position: relative;
+    width: 100%;
+    top: 0;
+    left: 0;
+    font-size: 0;
+    overflow-x: hidden;
+}
+
+.tit-recommended {
+    width: 100%;
+    height: 12px;
+    /*
+    background: url(//www.nova-select.jp/wp-content/themes/novaselect_sp/img/tit-recommended.png) center center no-repeat;
+    background-size: 640px 12px;
+    */
+    margin: 10px 0 30px;
+}
+
+.spr {
+    white-space: nowrap;
+    overflow: hidden;
+    text-indent: 100%;
+    display: block;
+    /*
+    background: url(//www.nova-select.jp/wp-content/themes/novaselect_sp/img/parts.png) 0 0 no-repeat;
+    background-size: 800px 800px;
+    */
+}
+
+.inner {
+    position: relative;
+    padding: 15px;
+}
+
+.p-cat-h2title {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    margin: 0 auto 5px;
+}
+
+.p-cat-h3title {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    margin: 0 auto;
+	text-align: left;
+}
+
+.p-cat-description {
+    font-size: 11px;
+    text-align: left;
+	margin-block-start: 1em;
+    margin-block-end: 1em;
+}
+
+.ul-description {
+    font-size: 11px;
+    text-align: left;
+	margin-block-start: 1em;
+    margin-block-end: 1m;
+	margin: 1em 0 1em -20px;
+}
+
+.ol-description {
+    font-size: 11px;
+    text-align: left;
+	margin-block-start: 1em;
+    margin-block-end: 1m;
+	margin: 1em 0 1em -20px;
+}
+
+/*2カラム エリア*/
+.products-list-box {
+    padding: 0 8px;
+    margin: 0 0 25px;
+}
+
+.cf, .entry blockquote {
+    display: block;
+}
+
+.p-box {
+    width: 46%;
+    text-align: left;
+    margin: 0 2% 20px;
+    float: left;
+}
+
+.p-box.odd, .p-box.no-1, .p-box.no-3, .p-box.no-5, .p-box.no-7, .p-box.no-9, .p-box.no-11 {
+    clear: both;
+}
+
+a {
+    outline: none;
+}
+
+a:link {
+    text-decoration: none !important;
+}
+
+a:visited {
+    text-decoration: none !important;
+}
+
+.products-list-box .box .thumb {
+    width: 100%;
+    height: auto;
+    margin: 0 0 8px !important;
+    position: relative;
+}
+
+.products-list-box .box .thumb img {
+    width: 100%;
+    border-radius: 5px;
+}
+
+.p-box h3 {
+    color: #000;
+    font-size: 12px;
+    font-weight: bold;
+    line-height: 1.2;
+    margin: 0 0 3px;
+}
+
+.p-box p {
+    color: #555;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.price {
+    font-weight: bold;
+    padding: 0 !important;
+    color: #bf0000 !important;
+    font-size: 13px !important;
+    letter-spacing: 0.03em;
+}
+
+.costs {
+    margin-left:10px;
+    font-weight: bold;
+    color: #ffffff !important;
+    letter-spacing: 0.03em;
+    padding: 5px;
+    background-color: #bf0000;
+    border-radius: 4px;
+}
+
+
+/*バナーエリア*/
+ .banner {
+    margin: 0 5px 0 5px;
+}
+
+ .banner img {
+    width: 100%; 
+    height: auto; 
+    margin: 0 0 20px; 
+}
+
+/*1カラム エリア*/
+.list-box-inner {
+    padding: 0 8px 25px;
+}
+
+.list-box {
+    text-align: left;
+    margin: 0 0 20px;
+    line-height: 1.5;
+}
+
+.cf:after {
+    display: block;
+    visibility: hidden;
+    clear: both;
+    height: 0;
+    content: " ";
+    font-size: 0;
+}
+
+.list-box .thumb {
+    width: 30%;
+    float: left;
+    position: relative;
+}
+
+.list-box .thumb img {
+    width: 100%;
+    height: auto;
+    border-radius: 5px;
+}
+
+.list-box .txt-box {
+    width: 66%;
+    float: right;
+}
+
+.list-box a .txt-box h3 {
+    color: #000;
+}
+
+.list-box .txt-box h3 {
+    font-size: 12px;
+    font-weight: bold;
+    margin: 0 0 2px;
+}
+
+.list-box a .txt-box p {
+    color: #333;
+}
+
+.list-box .txt-box p {
+    font-size: 11px;
+}
+
+

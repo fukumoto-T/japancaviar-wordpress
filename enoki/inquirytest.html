@@ -1,0 +1,74 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>榎木専用</title>
+</head>
+
+<body>
+	
+<form action="https://webto.salesforce.com/servlet/servlet.WebToCase?encoding=UTF-8" method="POST">
+	<input type=hidden name='captcha_settings' value='{"keyname":"Case_Detail_Mail","fallback":"true","orgId":"00D280000011TmY","ts":""}'>
+	<input type=hidden name="orgid" value="00D280000011TmY">
+	<input type=hidden name="retURL" value=https://www.japancaviar.jp/inquiry/thanks/>
+	<input type="hidden" name="debug" value="1">
+	<input type="hidden" name="debugEmail" value="sf.admin@japancaviar.jp">
+		<table class="contact__form-table">
+			<tr>
+				<th>
+					<label for="name" class="required">名前</label>
+				</th>
+				<td>
+					<input id="name" maxlength="80" name="name" size="20" type="text" data-validation-engine="validate[required]" data-prompt-position="bottomLeft" placeholder="例）ジャパンキャビア株式会社　山田 太郎" />
+				</td>
+			</tr>
+			<tr>
+				<th>
+					<label for="email" class="required">メールアドレス</label>
+				</th>
+				<td>
+					<input  id="email" maxlength="80" name="email" size="20" type="email" data-validation-engine="validate[required,custom[email]]" data-prompt-position="bottomLeft" placeholder="例）contact＠japancaviar.jp" />
+				</td>
+			</tr>
+			<tr>
+				<th>
+					<label for="phone" class="required">電話番号</label>
+				</th>
+				<td>
+					<input id="phone" pattern="\d*" maxlength="40" name="phone" size="20" type="text" data-validation-engine="validate[required]" data-prompt-position="bottomLeft" placeholder="例）0120886863" />
+				</td>
+			</tr>
+			<tr>
+				<th>
+					<label for="subject" class="required">件名</label>
+				</th>
+				<td>
+					<input  id="subject" maxlength="80" name="subject" size="20" type="text" data-validation-engine="validate[required]" data-prompt-position="bottomLeft" placeholder="例）OEM/ODM生産について" />
+				</td>
+			</tr>
+			<tr>
+				<th>
+					<label for="description" class="required">お問い合わせ内容</label>
+				</th>
+				<td class="contact_textarea">
+					<textarea name="description" data-validation-engine="validate[required]" data-prompt-position="bottomLeft" placeholder="お問い合わせ内容をご記入ください"></textarea>
+				</td>
+			</tr>
+			<tr>
+				<th></th>
+				<td>
+					<div class="submit">
+						<div class="submit_button">
+							<span>
+								<input type="hidden" name="recaptchaResponse" id="recaptchaResponse">
+								<input type="submit" name="submit" value="送信する">
+							</span>
+						</div>
+					</div>
+				</td>
+			</tr>
+	</table>
+</form>
+	
+</body>
+</html>
