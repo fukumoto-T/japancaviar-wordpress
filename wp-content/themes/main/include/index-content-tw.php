@@ -39,6 +39,9 @@
                 </div>
             </div>
         </div>
+
+        <?php if ( function_exists( 'jc_top_news_render' ) ) { jc_top_news_render(); } ?>
+
         <section class="content lineup">
             <div class="content__inner">
                 <h2 class="ttl ttl_primary"><span>排隊</span></h2>

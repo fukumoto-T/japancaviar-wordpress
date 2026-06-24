@@ -54,6 +54,8 @@
             </div>
         </div>
 
+        <?php if ( function_exists( 'jc_top_news_render' ) ) { jc_top_news_render(); } ?>
+
         <?php if (in_category('10th_anniversary')) : ?>
         <section class="infomartion">
             <div class="content__inner content__inner--m">

@@ -327,3 +327,8 @@ function add_localizable_post_types($localizable) {
     $localizable[] = 'product';
     return $localizable;
 }
+
+
+/* トップお知らせ横スクロール帯
+------------------------------------------ */
+require_once get_template_directory() . '/include/top-news/top-news.php';
