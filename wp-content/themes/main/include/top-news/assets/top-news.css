@@ -1,20 +1,29 @@
 @charset "UTF-8";
-/* トップお知らせ横スクロール帯
-   名前空間: .top_news / 1rem=10px / アクセント #7a88a9 / 境界 #e4e4e4
-   可視枚数とアスペクト比は CSS 変数で調整可（WF差分は福元が微調整）
+/* トップお知らせ横スクロール帯（v2: IKEA調リデザイン）
+   名前空間: .top_news / 1rem=10px / 境界 #e4e4e4 / 濃色 #171717（確定）
+   可視枚数・hero幅は CSS 変数で調整可
+   v1→v2: ①見出し非表示 ②hero幅整合+チラ見せ ③IKEA調バー+ドラッグ
+           ④矢印をサムネ両脇縦中央(#171717) ⑤サムネ枠線+角丸 ⑦タイトル ゴシック
 ------------------------------------------ */
 .top_news {
-    /* 調整用トークン（既定値） */
-    --tn-gap: 1.6rem;
-    --tn-card: 78%;          /* スマホ：次カードが少し覗く */
-    --tn-accent: #7a88a9;
+    /* 調整用トークン */
+    --tn-gap: 1.6rem;          /* カード間 gap（PCで 24px に上書き） */
+    --tn-card: 78%;            /* スマホ：次カードが少し覗く */
+    --tn-hero-max: 1440px;     /* ② hero(.mv_slide) PC実効max-width 実測値 */
+    --tn-dark: #171717;        /* 濃色（つまみ・矢印） */
     --tn-border: #e4e4e4;
     padding-top: 4rem;
     padding-bottom: 4rem;
 }
 
+/* ① 見出しを非表示 */
 .top_news__head {
-    margin-bottom: 2.4rem;
+    display: none;
+}
+
+/* ④ 矢印の絶対配置基準 */
+.top_news .content__inner--m {
+    position: relative;
 }
 
 /* ビューポート＆トラック */
@@ -38,7 +47,7 @@
     display: none;                  /* WebKit：ネイティブバーを隠す */
 }
 
-/* カード */
+/* カード（② 幅はレスポンシブで可視枚数を制御） */
 .top_news__card {
     flex: 0 0 auto;
     width: var(--tn-card);
@@ -50,14 +59,18 @@
     color: inherit;
 }
 
-/* サムネ（正方形・object-fit）。aspect-ratio 非対応向けにパディングハック併用 */
+/* ⑤ サムネ：枠線 1px #e4e4e4 ＋ 角丸 15px（角の背景・影ハミ出し対策）
+   1:1 維持は aspect-ratio（フォールバックはパディングハック） */
 .top_news__thumb {
     position: relative;
     margin: 0 0 1.2rem;
     width: 100%;
     padding-top: 100%;              /* フォールバック：1:1 */
     overflow: hidden;
-    background: #f4f4f4;
+    border: 1px solid var(--tn-border);
+    border-radius: 15px;
+    background: transparent;        /* 角の背景色ハミ出し対策 */
+    line-height: 0;
 }
 .top_news__thumb img {
     position: absolute;
@@ -66,6 +79,7 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+    border-radius: inherit;         /* Safari の角ハミ出し対策 */
 }
 /* aspect-ratio 対応ブラウザではパディングハックを解除 */
 @supports (aspect-ratio: 1 / 1) {
@@ -84,12 +98,17 @@
     font-size: 1.1rem;
     letter-spacing: 0.04em;
     color: #888;
+    line-height: 1.4;
 }
+
+/* ⑦ タイトル：明朝 → ゴシック（端末標準＝Webフォント追加なし・繊細さ維持） */
 .top_news__ttl {
     margin: 0;
-    font-family: "游明朝", "Yu Mincho", YuMincho, "Hiragino Mincho ProN", "HG明朝E", serif;
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+                 "Yu Gothic Medium", "YuGothic", Meiryo, system-ui, sans-serif;
     font-size: 1.4rem;
-    font-weight: 500;
+    font-weight: 400;               /* 繊細に。700 不可 */
+    letter-spacing: 0.03em;
     line-height: 1.6;
     /* 最大3行で省略 */
     display: -webkit-box;
@@ -98,66 +117,81 @@
     overflow: hidden;
 }
 
-/* コントロール（左下：矢印 → 進捗バー） */
-.top_news__controls {
-    display: flex;
-    align-items: center;
-    gap: 1.6rem;
-    margin-top: 2.4rem;
-}
-.top_news__nav {
-    display: flex;
-    gap: 0.8rem;
-    flex: 0 0 auto;
-}
+/* ④ 左右矢印（IKEA調・サムネ両脇縦中央・濃色 #171717）
+   DOM は .top_news__controls 内のままだが、絶対配置で inner 基準に浮かせる */
 .top_news__arrow {
-    width: 3.6rem;
-    height: 3.6rem;
+    position: absolute;
+    top: calc(var(--tn-thumb-h, 200px) / 2);
+    transform: translateY(-50%);
+    z-index: 3;
+    width: 44px;
+    height: 44px;
     padding: 0;
-    border: 1px solid var(--tn-accent);
+    border: none;
     border-radius: 50%;
-    background: #fff;
+    background: var(--tn-dark);
     cursor: pointer;
-    position: relative;
-    transition: opacity 0.2s ease, background 0.2s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .18);
+    transition: background .2s ease, opacity .2s ease;
+}
+.top_news__arrow:hover {
+    background: #333;
+}
+.top_news__arrow:disabled {       /* 端で消す */
+    opacity: 0;
+    pointer-events: none;
 }
 .top_news__arrow::before {
     content: "";
     position: absolute;
-    top: 50%;
     left: 50%;
-    width: 0.8rem;
-    height: 0.8rem;
-    border-top: 1px solid var(--tn-accent);
-    border-right: 1px solid var(--tn-accent);
+    top: 50%;
+    width: 10px;
+    height: 10px;
+    border-style: solid;
+    border-color: #fff;
+    border-width: 2px 2px 0 0;
+}
+.top_news__arrow--prev {
+    left: 0;
 }
 .top_news__arrow--prev::before {
-    transform: translate(-30%, -50%) rotate(-135deg);
+    transform: translate(-35%, -50%) rotate(-135deg);
+}
+.top_news__arrow--next {
+    right: 0;
 }
 .top_news__arrow--next::before {
-    transform: translate(-70%, -50%) rotate(45deg);
-}
-.top_news__arrow:disabled {
-    opacity: 0.3;
-    cursor: default;
+    transform: translate(-65%, -50%) rotate(45deg);
 }
 
-/* 進捗バー */
+/* ③ スクロールバー（IKEA調：明トラック＋濃色つまみ・ドラッグ可） */
+.top_news__controls {
+    margin-top: 20px;
+}
 .top_news__bar {
     position: relative;
-    flex: 1 1 auto;
-    height: 2px;
+    width: 100%;
+    height: 6px;
     background: var(--tn-border);
-    overflow: hidden;
+    border-radius: 999px;
+    cursor: pointer;
 }
 .top_news__bar_thumb {
     position: absolute;
-    top: 0;
     left: 0;
+    top: 0;
     height: 100%;
     width: 0;
-    background: var(--tn-accent);
+    min-width: 40px;
+    border-radius: 999px;
+    background: var(--tn-dark);
+    cursor: grab;
+    touch-action: none;
     will-change: transform, width;
+}
+.top_news__bar_thumb:active {
+    cursor: grabbing;
 }
 
 .top_news__more {
@@ -165,19 +199,33 @@
     text-align: right;
 }
 
-/* レスポンシブ：可視枚数 */
+/* ===== レスポンシブ：② hero幅整合＋可視枚数（常時6件以上を前提） ===== */
 @media screen and (min-width: 768px) {
     .top_news {
-        --tn-card: calc((100% - var(--tn-gap) * 2) / 3); /* 約 1/3 */
-        --tn-gap: 2rem;
+        --tn-gap: 24px;
+        --tn-card: calc((100% - 2 * var(--tn-gap)) / 3); /* タブレット：約3枚 */
     }
 }
 @media screen and (min-width: 992px) {
-    .top_news {
-        --tn-card: calc((100% - var(--tn-gap) * 4) / 5); /* 約 1/5 */
-        --tn-gap: 2.4rem;
+    /* ② PC: 左右ラインを hero(.mv_slide max-width:1440 / ガター0) に合わせる */
+    .top_news .content__inner--m {
+        max-width: var(--tn-hero-max, 1440px);
+        margin-left: auto;
+        margin-right: auto;
+        padding-left: 0;
+        padding-right: 0;
     }
-    .top_news__ttl {
-        font-size: 1.5rem;
+    .top_news {
+        --tn-card: calc((100% - 3 * var(--tn-gap)) / 3.3); /* 約3枚+チラ見 */
+    }
+}
+@media screen and (min-width: 1200px) {
+    .top_news {
+        --tn-card: calc((100% - 4 * var(--tn-gap)) / 4.3); /* 約4枚+チラ見 */
+    }
+}
+@media screen and (min-width: 1440px) {
+    .top_news {
+        --tn-card: calc((100% - 5 * var(--tn-gap)) / 5.3); /* 約5枚+チラ見 */
     }
 }
