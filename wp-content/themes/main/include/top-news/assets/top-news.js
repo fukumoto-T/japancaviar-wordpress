@@ -52,6 +52,55 @@
     }, { passive: true });
     window.addEventListener('resize', update);
 
+    // ④ 矢印をサムネ画像の縦中央に置くため、実サムネ高さを CSS 変数へ反映
+    function setThumbHeightVar() {
+      var fig = track.querySelector('.top_news__thumb');
+      if (fig) {
+        root.style.setProperty('--tn-thumb-h', fig.getBoundingClientRect().height + 'px');
+      }
+    }
+    setThumbHeightVar();
+    window.addEventListener('resize', setThumbHeightVar);
+    window.addEventListener('load', setThumbHeightVar); // 画像読込後のズレ防止
+
+    // ③ スクロールバーのつまみをマウスドラッグで操作
+    if (bar && thumb) {
+      var dragging = false, startX = 0, startScroll = 0;
+
+      thumb.addEventListener('pointerdown', function (e) {
+        dragging = true; startX = e.clientX; startScroll = track.scrollLeft;
+        try { thumb.setPointerCapture(e.pointerId); } catch (err) {}
+        document.body.style.userSelect = 'none';
+        e.preventDefault();
+      });
+      thumb.addEventListener('pointermove', function (e) {
+        if (!dragging) { return; }
+        var maxScroll = track.scrollWidth - track.clientWidth;
+        var travel = bar.clientWidth - thumb.offsetWidth;
+        if (travel <= 0 || maxScroll <= 0) { return; }
+        track.scrollLeft = startScroll + (e.clientX - startX) * (maxScroll / travel);
+      });
+      function endDrag(e) {
+        if (!dragging) { return; }
+        dragging = false;
+        try { thumb.releasePointerCapture(e.pointerId); } catch (err) {}
+        document.body.style.userSelect = '';
+      }
+      thumb.addEventListener('pointerup', endDrag);
+      thumb.addEventListener('pointercancel', endDrag);
+
+      // トラックの余白クリックでジャンプ
+      bar.addEventListener('pointerdown', function (e) {
+        if (e.target === thumb) { return; }
+        var rect = bar.getBoundingClientRect();
+        var travel = bar.clientWidth - thumb.offsetWidth;
+        var maxScroll = track.scrollWidth - track.clientWidth;
+        if (travel <= 0 || maxScroll <= 0) { return; }
+        var ratio = Math.min(1, Math.max(0, (e.clientX - rect.left - thumb.offsetWidth / 2) / travel));
+        track.scrollTo({ left: ratio * maxScroll, behavior: 'smooth' });
+      });
+    }
+
     update();
   }
 
