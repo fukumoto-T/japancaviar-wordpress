@@ -101,6 +101,64 @@
       });
     }
 
+    // --- ⑨ カードエリアのマウスドラッグで横スクロール（PC・マウスのみ）---
+    (function () {
+      var down = false, moved = false, startX = 0, startScroll = 0, snapPrev = '';
+      var THRESHOLD = 6; // これ未満の移動はクリック扱い
+
+      track.addEventListener('pointerdown', function (e) {
+        if (e.pointerType !== 'mouse' || e.button !== 0) { return; } // タッチ/ペン・右/中クリック除外
+        down = true; moved = false;
+        startX = e.clientX; startScroll = track.scrollLeft;
+        snapPrev = track.style.scrollSnapType;
+        track.style.scrollSnapType = 'none';          // ドラッグ中はスナップ無効
+        track.classList.add('is-grabbing');
+        try { track.setPointerCapture(e.pointerId); } catch (err) {}
+      });
+
+      track.addEventListener('pointermove', function (e) {
+        if (!down) { return; }
+        var dx = e.clientX - startX;
+        if (!moved && Math.abs(dx) > THRESHOLD) { moved = true; }
+        if (moved) { track.scrollLeft = startScroll - dx; e.preventDefault(); }
+      });
+
+      function endDrag(e) {
+        if (!down) { return; }
+        down = false;
+        track.style.scrollSnapType = snapPrev || '';  // 復帰→近接スナップで最寄りに整列
+        track.classList.remove('is-grabbing');
+        try { track.releasePointerCapture(e.pointerId); } catch (err) {}
+      }
+      track.addEventListener('pointerup', endDrag);
+      track.addEventListener('pointercancel', endDrag);
+
+      // ドラッグ後のクリックでリンク遷移を抑止（capture で <a> より先に走らせる）
+      track.addEventListener('click', function (e) {
+        if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; }
+      }, true);
+
+      // 画像のネイティブドラッグ（ゴースト）を抑止
+      track.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    })();
+
+    // --- ⑩ マウスホイールで横スクロール（PC）---
+    track.addEventListener('wheel', function (e) {
+      var maxScroll = track.scrollWidth - track.clientWidth;
+      if (maxScroll <= 0) { return; }                          // 横スクロール不可なら何もしない
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { return; } // 水平入力(トラックパッド等)はネイティブに任せる
+      if (e.deltaY === 0) { return; }
+
+      var atStart = track.scrollLeft <= 0;
+      var atEnd   = track.scrollLeft >= maxScroll - 1;
+      // 端でさらに同方向なら、ページの縦スクロールに戻す（スクロール閉じ込め回避）
+      if ((e.deltaY < 0 && atStart) || (e.deltaY > 0 && atEnd)) { return; }
+
+      var factor = (e.deltaMode === 1) ? 16 : 1;               // 行モード補正
+      track.scrollLeft += e.deltaY * factor;
+      e.preventDefault();                                       // 縦ページスクロールを抑止して横に充てる
+    }, { passive: false });
+
     update();
   }
 
