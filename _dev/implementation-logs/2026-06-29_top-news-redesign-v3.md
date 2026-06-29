@@ -66,6 +66,17 @@
 - `include/top-news/top-news.php`（上書き）
 - 版数 1.1.1 で CSS/JS キャッシュは自動更新。
 
+## 4b. 不具合修正（v3.0.1 / 同日）
+
+**症状（福元報告）**: v3 適用後、マウスホイール・カードドラッグは機能するが、**カードのクリックでリンク先へ遷移しなくなった**。
+
+**原因**: `pointerdown` の時点で `track.setPointerCapture()` を呼んでいたため、ただのクリックでもポインタがトラックに捕捉され、直後の `click` イベントがリンク `<a>` ではなく**捕捉要素（track）へ再ターゲット**され、ネイティブのリンク遷移が発生しなくなっていた（ホイール・ドラッグは別経路のため正常に見えた）。
+
+**修正**: `setPointerCapture` と `scroll-snap-type:none` / `is-grabbing` の付与を、**`pointermove` で 6px を超え「ドラッグ確定」した時のみ**に移動。プレーンクリックでは捕捉しない＝ `<a>` のネイティブ遷移が復活。ドラッグ時のみ捕捉＋ capture フェーズ `click` 抑止が働く。`endDrag` の `releasePointerCapture` も `moved` 時のみ実行。
+
+- 変更ファイル: `top-news.js`（ドラッグ確定ロジック）／`top-news.php`（版数 1.1.1 → **1.1.2**）。
+- `node --check` 通過。受け入れ基準 #3（ドラッグは遷移せず・クリックは遷移）を満たす実装に修正。要ステージング再確認。
+
 ## 5. ロールバック（v3分のみ）
 - `top-news.js` / `top-news.css` / `top-news.php` を v2 コミットへ戻す（`git checkout <v2commit> -- <file>`）。
 - もしくは: CSSの `proximity→mandatory`・`border-radius:5px→15px`・grab/drag系削除、JSの⑨⑩ブロック削除、版数 1.1.1→1.1.0。

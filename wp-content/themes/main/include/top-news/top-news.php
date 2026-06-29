@@ -18,8 +18,8 @@ add_action( 'wp_enqueue_scripts', 'jc_top_news_front_assets' );
 function jc_top_news_front_assets() {
     if ( ! ( is_front_page() || is_home() ) ) { return; }
     $base = get_template_directory_uri() . '/include/top-news/assets';
-    wp_enqueue_style( 'jc-top-news', $base . '/top-news.css', array(), '1.1.1' );
-    wp_enqueue_script( 'jc-top-news', $base . '/top-news.js', array(), '1.1.1', true );
+    wp_enqueue_style( 'jc-top-news', $base . '/top-news.css', array(), '1.1.2' );
+    wp_enqueue_script( 'jc-top-news', $base . '/top-news.js', array(), '1.1.2', true );
 }
 
 /* 管理画面資産（当該ページのみ） */

@@ -111,15 +111,20 @@
         down = true; moved = false;
         startX = e.clientX; startScroll = track.scrollLeft;
         snapPrev = track.style.scrollSnapType;
-        track.style.scrollSnapType = 'none';          // ドラッグ中はスナップ無効
-        track.classList.add('is-grabbing');
-        try { track.setPointerCapture(e.pointerId); } catch (err) {}
+        // ここでは setPointerCapture / snap無効化 をしない。
+        // pointerdown で捕捉するとプレーンクリックでも click が <a> でなく track へ
+        // 再ターゲットされ、リンク遷移が壊れるため。ドラッグ確定後にだけ行う。
       });
 
       track.addEventListener('pointermove', function (e) {
         if (!down) { return; }
         var dx = e.clientX - startX;
-        if (!moved && Math.abs(dx) > THRESHOLD) { moved = true; }
+        if (!moved && Math.abs(dx) > THRESHOLD) {
+          moved = true;                                 // ドラッグ確定
+          track.style.scrollSnapType = 'none';          // ドラッグ中はスナップ無効
+          track.classList.add('is-grabbing');
+          try { track.setPointerCapture(e.pointerId); } catch (err) {} // 確定後に捕捉
+        }
         if (moved) { track.scrollLeft = startScroll - dx; e.preventDefault(); }
       });
 
@@ -128,7 +133,7 @@
         down = false;
         track.style.scrollSnapType = snapPrev || '';  // 復帰→近接スナップで最寄りに整列
         track.classList.remove('is-grabbing');
-        try { track.releasePointerCapture(e.pointerId); } catch (err) {}
+        if (moved) { try { track.releasePointerCapture(e.pointerId); } catch (err) {} }
       }
       track.addEventListener('pointerup', endDrag);
       track.addEventListener('pointercancel', endDrag);
