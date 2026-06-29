@@ -38,13 +38,25 @@
     list-style: none;
     overflow-x: auto;
     overflow-y: hidden;
-    scroll-snap-type: x mandatory;
+    /* v3: 自由スクロール(⑨⑩)と mandatory は引き戻しでカクつくため proximity に */
+    scroll-snap-type: x proximity;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;          /* Firefox：ネイティブバーを隠す */
     -ms-overflow-style: none;
+    cursor: grab;                   /* v3 ⑨: 掴んで動かせることを示す */
 }
 .top_news__track::-webkit-scrollbar {
     display: none;                  /* WebKit：ネイティブバーを隠す */
+}
+/* v3 ⑨: ドラッグ中 */
+.top_news__track.is-grabbing {
+    cursor: grabbing;
+    user-select: none;
+}
+/* v3 ⑨: 画像のゴーストドラッグ抑止 */
+.top_news__track img {
+    -webkit-user-drag: none;
+    user-drag: none;
 }
 
 /* カード（② 幅はレスポンシブで可視枚数を制御） */
@@ -68,7 +80,7 @@
     padding-top: 100%;              /* フォールバック：1:1 */
     overflow: hidden;
     border: 1px solid var(--tn-border);
-    border-radius: 15px;
+    border-radius: 5px;             /* v3 ⑤改: 15px → 5px */
     background: transparent;        /* 角の背景色ハミ出し対策 */
     line-height: 0;
 }
