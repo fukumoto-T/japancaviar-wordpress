@@ -26,12 +26,29 @@ function jc_top_news_admin_page() {
         }
         $clean = array_values( array_unique( $clean ) );
         update_option( 'jc_top_news', $clean );
+
+        // TOP専用サムネ（ja_id => 添付ID）。選択中の投稿だけ残す（孤児を掃除）
+        $posted = ( isset( $_POST['jc_top_news_thumb'] ) && is_array( $_POST['jc_top_news_thumb'] ) )
+                ? wp_unslash( $_POST['jc_top_news_thumb'] ) : array();
+        $thumb_map = array();
+        foreach ( $clean as $pid ) {
+            $pid = (int) $pid;
+            if ( ! empty( $posted[ $pid ] ) ) {
+                $thumb_map[ $pid ] = (int) $posted[ $pid ];
+            }
+        }
+        update_option( 'jc_top_news_thumbs', $thumb_map );
+
         echo '<div class="notice notice-success is-dismissible"><p>保存しました。</p></div>';
     }
 
     $selected_ids = get_option( 'jc_top_news', array() );
     if ( ! is_array( $selected_ids ) ) { $selected_ids = array(); }
     $selected_ids = array_values( array_filter( array_map( 'absint', $selected_ids ) ) );
+
+    // TOP専用サムネのマップ（ja_id => 添付ID）
+    $thumbs = get_option( 'jc_top_news_thumbs', array() );
+    if ( ! is_array( $thumbs ) ) { $thumbs = array(); }
 
     // 候補（最新50・newsカテゴリ）
     $candidates = get_posts( array(
@@ -54,19 +71,42 @@ function jc_top_news_admin_page() {
     }
 
     // PHP 7.0 互換：クロージャは可（アロー関数は不可）
-    $render_row = function( $post, $context ) {
+    // ※ TOP専用サムネのピッカーUIは全行に出力し、候補列ではCSSで隠す
+    //   （JSで候補→表示中へ <li> を移動するため、移動後も入力を保持できる）
+    $render_row = function( $post, $context ) use ( $thumbs ) {
         $thumb = get_the_post_thumbnail( $post->ID, array( 48, 48 ) );
         if ( ! $thumb ) { $thumb = '<span class="jc-tn-noimg"></span>'; }
         $btn = ( $context === 'cand' )
             ? '<button type="button" class="button jc-tn-add">追加</button>'
             : '<button type="button" class="button jc-tn-remove">削除</button>';
+
+        // TOP専用サムネ ピッカー（ラッパーは既存 .jc-tn-thumb と衝突回避のため .jc-tn-thumbpick）
+        $tid = ( ! empty( $thumbs[ $post->ID ] ) ) ? (int) $thumbs[ $post->ID ] : 0;
+        $src = $tid ? wp_get_attachment_image_url( $tid, 'thumbnail' ) : '';
+        // src は画像がある時のみ出力（空 src のカレントページ再取得を避ける）
+        $img_src = $tid ? ' src="' . esc_url( $src ) . '"' : '';
+        $hide    = $tid ? '' : ' style="display:none;"';
+        $pick = sprintf(
+            '<div class="jc-tn-thumbpick" data-postid="%1$d">'
+            . '<input type="hidden" name="jc_top_news_thumb[%1$d]" class="jc-tn-thumb-input" value="%2$d" />'
+            . '<img class="jc-tn-thumb-preview" alt=""%3$s%4$s />'
+            . '<button type="button" class="button jc-tn-thumb-pick">TOP用サムネを選択</button>'
+            . '<button type="button" class="button-link jc-tn-thumb-clear"%4$s>解除</button>'
+            . '</div>',
+            (int) $post->ID,
+            $tid,
+            $img_src,
+            $hide
+        );
+
         printf(
-            '<li class="jc-tn-item" data-id="%d"><span class="jc-tn-thumb">%s</span><span class="jc-tn-meta"><span class="jc-tn-date">%s</span><span class="jc-tn-title">%s</span></span>%s</li>',
+            '<li class="jc-tn-item" data-id="%d"><span class="jc-tn-thumb">%s</span><span class="jc-tn-meta"><span class="jc-tn-date">%s</span><span class="jc-tn-title">%s</span></span>%s%s</li>',
             (int) $post->ID,
             $thumb,
             esc_html( get_post_time( 'Y/m/d', false, $post ) ),
             esc_html( get_the_title( $post ) ),
-            $btn
+            $btn,
+            $pick
         );
     };
     ?>

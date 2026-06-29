@@ -41,4 +41,33 @@ jQuery(function ($) {
     }).get();
     $('#jc_top_news_ids').val(ids.join(','));
   });
+
+  // --- TOP専用サムネ：メディア選択／解除（⑧） ---
+  var frame;
+  $(document).on('click', '.jc-tn-thumb-pick', function (e) {
+    e.preventDefault();
+    var $wrap = $(this).closest('.jc-tn-thumbpick');
+    frame = wp.media({
+      title: 'TOP用サムネイルを選択',
+      multiple: false,
+      library: { type: 'image' },
+      button: { text: 'この画像を使う' }
+    });
+    frame.on('select', function () {
+      var a = frame.state().get('selection').first().toJSON();
+      var src = (a.sizes && a.sizes.thumbnail) ? a.sizes.thumbnail.url : a.url;
+      $wrap.find('.jc-tn-thumb-input').val(a.id);
+      $wrap.find('.jc-tn-thumb-preview').attr('src', src).show();
+      $wrap.find('.jc-tn-thumb-clear').show();
+    });
+    frame.open();
+  });
+
+  $(document).on('click', '.jc-tn-thumb-clear', function (e) {
+    e.preventDefault();
+    var $wrap = $(this).closest('.jc-tn-thumbpick');
+    $wrap.find('.jc-tn-thumb-input').val('');
+    $wrap.find('.jc-tn-thumb-preview').hide().attr('src', '');
+    $(this).hide();
+  });
 });

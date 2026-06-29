@@ -78,14 +78,28 @@ function jc_top_news_resolve_for_locale( $ids ) {
  * アイテムが0件なら何も出力しない。
  */
 function jc_top_news_render() {
-    $ids = jc_top_news_resolve_for_locale( jc_top_news_get_ids() );
-    if ( empty( $ids ) ) { return; }
+    $ja_ids = jc_top_news_get_ids();
+    if ( empty( $ja_ids ) ) { return; }
+
+    $resolved_ids = jc_top_news_resolve_for_locale( $ja_ids ); // 同じ並び順で 1:1
+
+    // resolved_id => ja_id の対応表（TOP専用サムネは ja_id で引く）
+    $ja_by_resolved = array();
+    for ( $i = 0; $i < count( $ja_ids ); $i++ ) {
+        if ( isset( $resolved_ids[ $i ] ) ) {
+            $ja_by_resolved[ (int) $resolved_ids[ $i ] ] = (int) $ja_ids[ $i ];
+        }
+    }
+
+    // TOP専用サムネのマップ（ja_id => 添付ID）。既存 jc_top_news とは別オプション
+    $thumbs = get_option( 'jc_top_news_thumbs', array() );
+    if ( ! is_array( $thumbs ) ) { $thumbs = array(); }
 
     $q = new WP_Query( array(
         'post_type'           => 'post',
-        'post__in'            => $ids,
+        'post__in'            => $resolved_ids,
         'orderby'             => 'post__in', // 並び順を厳守
-        'posts_per_page'      => count( $ids ),
+        'posts_per_page'      => count( $resolved_ids ),
         'no_found_rows'       => true,
         'ignore_sticky_posts' => true,
     ) );
@@ -101,13 +115,20 @@ function jc_top_news_render() {
 
             <div class="top_news__viewport">
                 <ul class="top_news__track">
-                    <?php while ( $q->have_posts() ) : $q->the_post(); ?>
+                    <?php while ( $q->have_posts() ) : $q->the_post();
+                        $rid      = get_the_ID();
+                        $ja_id    = isset( $ja_by_resolved[ $rid ] ) ? $ja_by_resolved[ $rid ] : $rid;
+                        $thumb_id = ( ! empty( $thumbs[ $ja_id ] ) ) ? (int) $thumbs[ $ja_id ] : 0;
+                    ?>
                     <li class="top_news__card">
                         <a href="<?php the_permalink(); ?>">
                             <figure class="top_news__thumb">
-                                <?php if ( has_post_thumbnail() ) {
+                                <?php
+                                if ( $thumb_id ) { // ① TOP専用サムネ
+                                    echo wp_get_attachment_image( $thumb_id, JC_TOP_NEWS_IMAGE, false, array( 'alt' => '', 'loading' => 'lazy' ) );
+                                } elseif ( has_post_thumbnail() ) { // ② 投稿アイキャッチ
                                     the_post_thumbnail( JC_TOP_NEWS_IMAGE, array( 'alt' => '', 'loading' => 'lazy' ) );
-                                } else { ?>
+                                } else { // ③ noimage ?>
                                     <img src="<?php echo esc_url( $noimg ); ?>" alt="No image" loading="lazy" />
                                 <?php } ?>
                             </figure>
