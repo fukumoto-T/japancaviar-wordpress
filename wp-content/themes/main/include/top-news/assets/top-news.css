@@ -38,8 +38,11 @@
     list-style: none;
     overflow-x: auto;
     overflow-y: hidden;
-    /* v3: 自由スクロール(⑨⑩)と mandatory は引き戻しでカクつくため proximity に */
-    scroll-snap-type: x proximity;
+    /* v5 A: v3 の x proximity → none。ホイール/ドラッグ時の再スナップによる
+       もたつきを解消。.top_news__card の scroll-snap-align は none 下では不活性
+       （将来スナップ復活も容易）。JS のドラッグ処理は pointerup でインライン値を
+       空に戻す＝CSS の none に整合。 */
+    scroll-snap-type: none;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;          /* Firefox：ネイティブバーを隠す */
     -ms-overflow-style: none;
@@ -229,6 +232,16 @@
     }
     .top_news {
         --tn-card: calc((100% - 3 * var(--tn-gap)) / 3.3); /* 約3枚+チラ見 */
+    }
+    /* v5 B: PCでスクロールバーをヒーロー指標と同等に細く・中央に短く。
+       ヒーロー指標 .mv_slide .slick-dots button::before/::after の実測 height:3px に一致。
+       つまみ(.top_news__bar_thumb)は height:100% のため自動で 3px のピルに。
+       JS は bar.clientWidth を都度参照＝幅が短くなってもドラッグ/クリックジャンプは機能。 */
+    .top_news__bar {
+        height: 3px;          /* ヒーロー指標の太さ(実測3px)に一致 */
+        max-width: 280px;     /* 左右いっぱいに広げない（調整ノブ） */
+        margin-left: auto;    /* 中央寄せ */
+        margin-right: auto;
     }
 }
 @media screen and (min-width: 1200px) {
